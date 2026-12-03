@@ -38,7 +38,7 @@ Mettre à jour un fichier déjà présent : commit du projet, la même commande 
 
 ## Ajouter un composant à la bibliothèque
 
-Une demande tient dans un message, sur le modèle [docs/modele-demande-composant.md](docs/modele-demande-composant.md) : lien, nom, ce qui plaît, usage, niveau, ce qu'on garde, ce qu'on adapte, priorité.
+Une demande tient dans un message, sur le modèle [docs/modele-demande-composant.md](docs/modele-demande-composant.md) : le lien, ce qui plaît, le projet et l'endroit dans la page. `À changer` est facultatif. Le reste est le travail de l'agent.
 
 La marche à suivre côté dépôt est [docs/integrer-un-composant.md](docs/integrer-un-composant.md) : licence d'abord, réécriture avec les jetons, story, fiche, entrée du registre. Une idée qui n'est pas à faire tout de suite est notée dans [INVENTAIRE.md](INVENTAIRE.md), statut « repéré », sans être codée.
 

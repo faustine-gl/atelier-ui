@@ -51,13 +51,19 @@ Le bouton présent au départ est un **exemple de pipeline**. Il n'est pas un co
 
 ## Demandes de composant
 
-Faustine envoie un composant par message, avec le modèle `docs/modele-demande-composant.md`. C'est le contrat d'entrée.
+Faustine envoie un composant par message. Elle ne remplit que `docs/modele-demande-composant.md` : le lien, ce qui lui plaît, le projet et l'endroit dans la page. `À changer` est facultatif. Elle n'écrit pas la licence, le niveau, ni la liste de contrôles.
+
+À réception, l'agent fait le reste, sans le lui redemander :
 
 - Vérifier la licence avant toute ligne reprise. Si la reprise n'est pas autorisée, s'arrêter et le dire. Ne pas deviner une licence.
-- Réécrire avec les jetons, des variantes, le mobile, l'accessibilité et les règles anti-IA. Ajouter la ligne dans `INVENTAIRE.md` et une story dans Storybook. Fusionner soi-même. Finir par **Prochaines étapes**.
-- Un message = un composant. Les autres idées du même message vont dans `INVENTAIRE.md` avec le statut **repéré**, sans être codées.
+- Choisir le niveau (élément de base, bloc ou section) et le noter.
+- Réécrire avec les jetons et des variantes. Tenir sur mobile. Accessibilité. Règles anti-IA.
+- Ajouter la ligne dans `INVENTAIRE.md` et une story dans Storybook, puis la fiche et l'entrée du registre.
+- Fusionner soi-même. Finir le compte rendu par **Prochaines étapes**.
+- Un message = un composant. Une autre idée dans le même message va dans `INVENTAIRE.md` avec le statut **repéré**, sans être codée.
 - Si un champ manque ou reste flou, choisir une solution raisonnable et la noter. Ne bloquer que pour la licence.
-- La marche à suivre détaillée reste `docs/integrer-un-composant.md`.
+
+La marche à suivre détaillée reste `docs/integrer-un-composant.md`.
 
 ## Composants
 

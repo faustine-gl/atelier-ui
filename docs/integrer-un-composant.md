@@ -10,7 +10,7 @@ Le bouton déjà présent est un exemple de pipeline. Il ne sert pas de modèle 
 
 Ajouter une ligne dans `INVENTAIRE.md`, statut **repéré** : nom, URL, niveau pressenti (primitive, bloc, section), projet visé, besoin concret.
 
-Si la demande dit « plus tard », ou si le message glisse une autre idée, la ligne reste **repéré** et on ne code pas. Un champ vide (nom, niveau, usage) se complète par un choix noté dans la pull request. Sans lien, on ne reprend pas de code externe : on peut écrire un composant original seulement si l'usage prévu est clair. La licence, elle, ne se devine pas.
+Le message en cours est le composant à intégrer. S'il glisse une autre idée, cette idée a sa ligne au statut **repéré** et n'est pas codée. Un champ vide (nom, niveau, usage) se complète par un choix noté dans la pull request. Sans lien, on ne reprend pas de code externe. La licence, elle, ne se devine pas.
 
 ## 2. Vérifier la licence
 
