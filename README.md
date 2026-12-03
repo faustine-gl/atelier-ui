@@ -14,9 +14,10 @@ Dans un projet qui a déjà le CLI shadcn (Tailwind v4, `components.json`) :
 npx shadcn@latest add faustine-gl/atelier-ui/tokens
 npx shadcn@latest add faustine-gl/atelier-ui/button
 npx shadcn@latest add faustine-gl/atelier-ui/hero
+npx shadcn@latest add faustine-gl/atelier-ui/status-mark
 ```
 
-Le bouton et l'ouverture installent aussi les jetons et la fonction `cn`, dont ils dépendent. `hero` est l'ouverture de page pour un site vitrine.
+Le bouton, l'ouverture et la marque de statut installent aussi les jetons et la fonction `cn`. `hero` est l'ouverture de page pour un site vitrine. `status-mark` dit un chargement ou une attente, en texte.
 
 Pour figer une révision (tag, branche ou commit) :
 

@@ -24,7 +24,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Jetons", "Sections", "Exemples"],
+        order: ["Jetons", "Primitives", "Sections", "Exemples"],
       },
     },
   },
