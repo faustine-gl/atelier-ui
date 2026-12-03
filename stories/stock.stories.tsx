@@ -22,6 +22,7 @@ import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
+import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
 
 type Piece = {
   nom: string
@@ -298,6 +299,10 @@ function Stock() {
       />
       <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
         En-tête
+      </p>
+      <ContactForm title="Écrire à l'atelier" />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Contact
       </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
