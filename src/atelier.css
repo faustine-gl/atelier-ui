@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap");
 @import "tailwindcss";
 @import "../registry/atelier/tokens/tokens.css";
 @import "../registry/atelier/tokens/themes/decode.css";
