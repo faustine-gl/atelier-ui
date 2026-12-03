@@ -1,0 +1,183 @@
+/**
+ * Installe les items du registre dans une copie du bac à sable,
+ * puis compile cette copie.
+ *
+ * Par défaut, sert les JSON produits par `shadcn build` en local
+ * (les dépendances GitHub sont réécrites vers ce serveur, pour que
+ * la vérification ne dépende pas de la branche par défaut).
+ *
+ * `node scripts/test-install.mjs --github` installe depuis
+ * `faustine-gl/atelier-ui/<item>`, donc après fusion sur main,
+ * ou avec `--ref <nom>` pour une branche ou un commit.
+ */
+import { spawn } from "node:child_process"
+import { createServer } from "node:http"
+import { cp, mkdir, readFile, rm, writeFile, access } from "node:fs/promises"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const useGithub = process.argv.includes("--github")
+const refIndex = process.argv.indexOf("--ref")
+const ref = refIndex >= 0 ? process.argv[refIndex + 1] : ""
+
+const shadcnBin = path.join(root, "node_modules", ".bin", "shadcn")
+
+function run(command, args, cwd) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: "inherit",
+      env: { ...process.env, CI: "1", npm_config_fund: "false" },
+    })
+    child.on("error", reject)
+    child.on("exit", (code) => {
+      if (code === 0) resolve()
+      else reject(new Error(`${command} ${args.join(" ")} a quitté avec le code ${code}`))
+    })
+  })
+}
+
+function startServer(files) {
+  const server = createServer((request, response) => {
+    const name = decodeURIComponent((request.url ?? "/").split("?")[0] ?? "/")
+    const file = files.get(name)
+    if (!file) {
+      response.writeHead(404)
+      response.end("introuvable")
+      return
+    }
+    response.writeHead(200, { "content-type": "application/json; charset=utf-8" })
+    response.end(file)
+  })
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => resolve(server))
+  })
+}
+
+async function loadBuiltItems() {
+  const dir = path.join(root, "public", "r")
+  const names = ["tokens", "utils", "button"]
+  const raw = new Map()
+  for (const name of names) {
+    const file = path.join(dir, `${name}.json`)
+    try {
+      raw.set(name, await readFile(file, "utf8"))
+    } catch {
+      throw new Error(
+        `Fichier manquant : public/r/${name}.json. Lancer npm run registry:build d'abord.`,
+      )
+    }
+  }
+  return raw
+}
+
+function rewriteDependencies(json, port) {
+  const item = JSON.parse(json)
+  if (Array.isArray(item.registryDependencies)) {
+    item.registryDependencies = item.registryDependencies.map((dep) => {
+      const match = String(dep).match(/^faustine-gl\/atelier-ui\/([^#/]+)/)
+      if (!match) return dep
+      return `http://127.0.0.1:${port}/${match[1]}.json`
+    })
+  }
+  return JSON.stringify(item)
+}
+
+async function assertInstalled(project) {
+  const expected = [
+    path.join(project, "src/components/ui/button.tsx"),
+    path.join(project, "src/lib/utils.ts"),
+    path.join(project, "src/styles/atelier/tokens.css"),
+    path.join(project, "src/styles/atelier/themes/decode.css"),
+    path.join(project, "src/styles/atelier/themes/artistes.css"),
+    path.join(project, "src/styles/atelier/themes/loyal-e.css"),
+  ]
+  for (const file of expected) {
+    await access(file)
+  }
+  const button = await readFile(expected[0], "utf8")
+  if (!button.includes("bg-accent")) {
+    throw new Error("Le bouton installé n'utilise pas le jeton d'accent.")
+  }
+  if (button.includes("next/")) {
+    throw new Error("Le bouton installé importe next/*.")
+  }
+  if (/instrument\s+serif/i.test(button)) {
+    throw new Error("Le bouton installé cite Instrument Serif.")
+  }
+  const tokens = await readFile(
+    path.join(project, "src/styles/atelier/tokens.css"),
+    "utf8",
+  )
+  if (!tokens.includes("--color-surface") || !tokens.includes('[data-theme="neutre"]')) {
+    throw new Error("Les jetons installés ne contiennent pas le thème neutre.")
+  }
+}
+
+async function main() {
+  const project = await mkdir(path.join(tmpdir(), "atelier-ui-install-"), {
+    recursive: true,
+  }).then(() => path.join(tmpdir(), `atelier-ui-install-${Date.now()}`))
+  await rm(project, { recursive: true, force: true })
+  await cp(path.join(root, "sandbox"), project, {
+    recursive: true,
+    filter: (source) => !source.includes(`${path.sep}node_modules`),
+  })
+
+  console.log(`Bac à sable temporaire : ${project}`)
+  await run("npm", ["install", "--no-audit", "--no-fund"], project)
+
+  let server
+  try {
+    if (useGithub) {
+      const suffix = ref ? `#${ref}` : ""
+      const target = `faustine-gl/atelier-ui/button${suffix}`
+      console.log(`Installation depuis GitHub : ${target}`)
+      await run(
+        shadcnBin,
+        ["add", target, "-c", project, "--yes", "--overwrite"],
+        root,
+      )
+    } else {
+      await run(shadcnBin, ["build"], root)
+      const built = await loadBuiltItems()
+      const files = new Map()
+      server = await startServer(files)
+      const address = server.address()
+      if (!address || typeof address === "string") {
+        throw new Error("Le serveur du registre local n'a pas de port.")
+      }
+      const port = address.port
+      for (const [name, json] of built) {
+        files.set(`/${name}.json`, rewriteDependencies(json, port))
+      }
+      console.log(`Registre local : http://127.0.0.1:${port}/button.json`)
+      await run(
+        shadcnBin,
+        [
+          "add",
+          `http://127.0.0.1:${port}/button.json`,
+          "-c",
+          project,
+          "--yes",
+          "--overwrite",
+        ],
+        root,
+      )
+    }
+
+    await assertInstalled(project)
+    await run("npm", ["run", "build"], project)
+    console.log("Installation et build du bac à sable : ok.")
+  } finally {
+    if (server) await new Promise((resolve) => server.close(resolve))
+    await rm(project, { recursive: true, force: true })
+  }
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+})

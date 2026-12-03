@@ -1,0 +1,41 @@
+name: Vérification
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier les types
+        run: npm run typecheck
+
+      - name: Contrôler les textes
+        run: npm run lint:copy
+
+      - name: Contrôler les styles
+        run: npm run lint:style
+
+      - name: Valider le registre
+        run: npm run registry:validate
+
+      - name: Construire le catalogue Storybook
+        run: npm run build-storybook
+
+      - name: Essayer l'installation du registre
+        run: npm run test:install

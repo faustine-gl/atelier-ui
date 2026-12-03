@@ -1,0 +1,14 @@
+node_modules
+storybook-static
+public/r
+dist
+*.log
+.env
+.env.*
+!.env.example
+sandbox/node_modules
+sandbox/dist
+sandbox/src/components
+sandbox/src/lib
+sandbox/src/styles/atelier
+.DS_Store
