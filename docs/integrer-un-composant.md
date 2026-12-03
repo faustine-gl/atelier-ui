@@ -2,13 +2,15 @@
 
 Marche à suivre quand un composant est trouvé (CodePen, 21st.dev, autre) ou écrit pour un besoin de projet. Rien n'entre dans le registre sans ce passage.
 
+La demande de Faustine suit `docs/modele-demande-composant.md` : un message, un composant. Les autres idées du message sont notées ici à l'étape 1, statut **repéré**, et ne sont pas codées. Un champ flou se tranche et se note, sauf la licence.
+
 Le bouton déjà présent est un exemple de pipeline. Il ne sert pas de modèle de contenu. Il sert de modèle de fichiers : jetons, variantes, story, entrée de `registry.json`.
 
 ## 1. Capturer
 
 Ajouter une ligne dans `INVENTAIRE.md`, statut **repéré** : nom, URL, niveau pressenti (primitive, bloc, section), projet visé, besoin concret.
 
-Sans URL, sans projet, ou sans besoin, ne pas coder. Noter l'idée dans `docs/parking.md`.
+Si la demande dit « plus tard », ou si le message glisse une autre idée, la ligne reste **repéré** et on ne code pas. Un champ vide (nom, niveau, usage) se complète par un choix noté dans la pull request. Sans lien, on ne reprend pas de code externe : on peut écrire un composant original seulement si l'usage prévu est clair. La licence, elle, ne se devine pas.
 
 ## 2. Vérifier la licence
 

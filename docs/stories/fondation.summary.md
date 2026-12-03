@@ -9,7 +9,7 @@ La base du dépôt est en place, sans les dix composants du brief de lancement.
 - Sélecteur de thème dans Storybook (`data-theme`).
 - Trois niveaux de dossiers. Un seul item d'exemple : `button`, marqué comme exemple.
 - `registry.json` à la racine. `shadcn build` écrit `public/r` (non versionné).
-- `INVENTAIRE.md` et `docs/integrer-un-composant.md`.
+- `INVENTAIRE.md`, `docs/integrer-un-composant.md` et le modèle de demande `docs/modele-demande-composant.md` (un message, un composant).
 - `lint:copy` et `lint:style` dans la CI, avec une liste de contrôle dans le modèle de pull request.
 - `AGENTS.md` et `.cursor/rules/atelier-ui.mdc`.
 

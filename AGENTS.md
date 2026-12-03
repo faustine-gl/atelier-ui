@@ -47,7 +47,17 @@ npx shadcn@latest add faustine-gl/atelier-ui/<item>
 
 Trois niveaux : primitives (`registry/atelier/ui`), blocs (`registry/atelier/blocks`), sections (`registry/atelier/sections`). Les jetons sont dans `registry/atelier/tokens`.
 
-Le bouton présent au départ est un **exemple de pipeline**. Il n'est pas un composant retenu pour un projet. Ne pas le présenter comme tel. Ne pas en ajouter d'autres tant qu'ils ne sont pas passés par `INVENTAIRE.md` et `docs/integrer-un-composant.md`.
+Le bouton présent au départ est un **exemple de pipeline**. Il n'est pas un composant retenu pour un projet. Ne pas le présenter comme tel.
+
+## Demandes de composant
+
+Faustine envoie un composant par message, avec le modèle `docs/modele-demande-composant.md`. C'est le contrat d'entrée.
+
+- Vérifier la licence avant toute ligne reprise. Si la reprise n'est pas autorisée, s'arrêter et le dire. Ne pas deviner une licence.
+- Réécrire avec les jetons, des variantes, le mobile, l'accessibilité et les règles anti-IA. Ajouter la ligne dans `INVENTAIRE.md` et une story dans Storybook. Fusionner soi-même. Finir par **Prochaines étapes**.
+- Un message = un composant. Les autres idées du même message vont dans `INVENTAIRE.md` avec le statut **repéré**, sans être codées.
+- Si un champ manque ou reste flou, choisir une solution raisonnable et la noter. Ne bloquer que pour la licence.
+- La marche à suivre détaillée reste `docs/integrer-un-composant.md`.
 
 ## Composants
 
