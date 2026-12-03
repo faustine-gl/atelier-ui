@@ -144,6 +144,34 @@
           "target": "@components/sections/hero.tsx"
         }
       ]
+    },
+    {
+      "name": "editorial-opening",
+      "type": "registry:block",
+      "title": "Ouverture éditoriale",
+      "description": "Titre sur toute la largeur, texte à côté d'un visuel, liste en lignes. La couleur vient de l'accent du thème.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@clevision/components/elias-author-hero",
+        "licence": "MIT",
+        "auteurSource": "Clevision"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@clevision/components/elias-author-hero — auteur Clevision, vérifié le 3 décembre 2026. Importer les jetons. Pas de lettre animée ni de mot coloré dans le titre.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/editorial-opening/editorial-opening.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/editorial-opening.tsx"
+        }
+      ]
     }
   ]
 }

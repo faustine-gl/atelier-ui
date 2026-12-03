@@ -105,7 +105,7 @@ const artistes: Piece[] = [
   },
   {
     nom: "Ouverture éditoriale",
-    statut: "repéré",
+    statut: "intégré",
     licence: "MIT",
     href: "https://21st.dev/@clevision/components/elias-author-hero",
     usage: "Structure de page d'accueil",
