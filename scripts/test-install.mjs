@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -117,6 +117,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/contact-form.tsx"),
     path.join(project, "src/components/sections/cookie-consent.tsx"),
     path.join(project, "src/components/sections/faq-list.tsx"),
+    path.join(project, "src/components/sections/index-list.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -409,6 +410,19 @@ async function assertInstalled(project) {
   if (faq.includes("next/")) {
     throw new Error("Les questions installées importent next/*.")
   }
+  const indexList = await readFile(
+    path.join(project, "src/components/sections/index-list.tsx"),
+    "utf8",
+  )
+  if (!indexList.includes("21st.dev/@kedhareswer/components/index-list-carousel")) {
+    throw new Error("La liste d'accueil installée n'a pas le lien vers la source.")
+  }
+  if (!indexList.includes("radiogroup")) {
+    throw new Error("La liste d'accueil installée ne rend pas les titres comme des choix.")
+  }
+  if (indexList.includes("next/")) {
+    throw new Error("La liste d'accueil installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -452,10 +466,11 @@ async function main() {
       const contact = `faustine-gl/atelier-ui/contact-form${suffix}`
       const cookies = `faustine-gl/atelier-ui/cookie-consent${suffix}`
       const faq = `faustine-gl/atelier-ui/faq-list${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}`)
+      const indexList = `faustine-gl/atelier-ui/index-list${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -500,6 +515,7 @@ async function main() {
           `http://127.0.0.1:${port}/contact-form.json`,
           `http://127.0.0.1:${port}/cookie-consent.json`,
           `http://127.0.0.1:${port}/faq-list.json`,
+          `http://127.0.0.1:${port}/index-list.json`,
           "-c",
           project,
           "--yes",

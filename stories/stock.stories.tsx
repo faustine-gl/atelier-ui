@@ -20,6 +20,7 @@ import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
 import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
+import { IndexList } from "../registry/atelier/sections/index-list/index-list"
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
@@ -433,6 +434,15 @@ function Stock() {
           ]}
         />
         <Legende>Slider en colonnes</Legende>
+        <IndexList
+          title="Œuvres de la salle"
+          works={[
+            { title: "Cime après l'averse", detail: "Huile", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", detail: "Huile", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", detail: "Huile", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Liste d'accueil</Legende>
         <ArtworkGrid
           title="Série au mur"
           variant="reguliere"

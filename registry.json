@@ -732,6 +732,34 @@
           "target": "@components/sections/faq-list.tsx"
         }
       ]
+    },
+    {
+      "name": "index-list",
+      "type": "registry:block",
+      "title": "Liste d'accueil",
+      "description": "Titres visibles tout de suite, image de l'œuvre choisie à côté.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kedhareswer/components/index-list-carousel",
+        "licence": "MIT",
+        "auteurSource": "Kedhareswer"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kedhareswer/components/index-list-carousel — auteur Kedhareswer, vérifié le 3 décembre 2026. Importer les jetons. Les titres sont dans la page dès le premier affichage.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/index-list/index-list.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/index-list.tsx"
+        }
+      ]
     }
   ]
 }
