@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -106,6 +106,8 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/horizontal-gallery.tsx"),
     path.join(project, "src/components/sections/depth-slider.tsx"),
     path.join(project, "src/components/sections/column-slider.tsx"),
+    path.join(project, "src/components/sections/ridge-footer.tsx"),
+    path.join(project, "src/components/ui/retro-grid.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -276,6 +278,29 @@ async function assertInstalled(project) {
   if (columns.includes("next/")) {
     throw new Error("Le slider en colonnes installé importe next/*.")
   }
+  const ridge = await readFile(
+    path.join(project, "src/components/sections/ridge-footer.tsx"),
+    "utf8",
+  )
+  if (!ridge.includes("21st.dev/@kedhareswer/components/ridgeline-dither-footer")) {
+    throw new Error("Le pied de crêtes installé n'a pas le lien vers la source.")
+  }
+  if (!ridge.includes("<footer")) {
+    throw new Error("Le pied de crêtes installé n'est pas un pied de page.")
+  }
+  if (ridge.includes("next/")) {
+    throw new Error("Le pied de crêtes installé importe next/*.")
+  }
+  const grid = await readFile(
+    path.join(project, "src/components/ui/retro-grid.tsx"),
+    "utf8",
+  )
+  if (!grid.includes("21st.dev/@dillionverma/components/retro-grid")) {
+    throw new Error("La grille rétro installée n'a pas le lien vers la source.")
+  }
+  if (grid.includes("next/")) {
+    throw new Error("La grille rétro installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -308,10 +333,12 @@ async function main() {
       const horizontal = `faustine-gl/atelier-ui/horizontal-gallery${suffix}`
       const depth = `faustine-gl/atelier-ui/depth-slider${suffix}`
       const columns = `faustine-gl/atelier-ui/column-slider${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}`)
+      const ridge = `faustine-gl/atelier-ui/ridge-footer${suffix}`
+      const grid = `faustine-gl/atelier-ui/retro-grid${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -345,6 +372,8 @@ async function main() {
           `http://127.0.0.1:${port}/horizontal-gallery.json`,
           `http://127.0.0.1:${port}/depth-slider.json`,
           `http://127.0.0.1:${port}/column-slider.json`,
+          `http://127.0.0.1:${port}/ridge-footer.json`,
+          `http://127.0.0.1:${port}/retro-grid.json`,
           "-c",
           project,
           "--yes",

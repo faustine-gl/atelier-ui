@@ -14,6 +14,8 @@ import { TiltedGallery } from "../registry/atelier/sections/tilted-gallery/tilte
 import { HorizontalGallery } from "../registry/atelier/sections/horizontal-gallery/horizontal-gallery"
 import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-slider"
 import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
+import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
+import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
 
 type Piece = {
   nom: string
@@ -423,6 +425,48 @@ function Stock() {
         <Legende>Rail de produits</Legende>
       </Projet>
 
+      <section className="border-t border-border">
+        <RetroGrid>
+          <div className="flex min-h-64 flex-col justify-end px-atelier-4 py-atelier-6 md:px-atelier-6">
+            <h2 className="font-display text-atelier-lg">Un sol pour n'importe quelle page</h2>
+            <p className="mt-atelier-2 max-w-prose text-text-muted">
+              La grille reste derrière le texte.
+            </p>
+          </div>
+        </RetroGrid>
+        <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+          Grille rétro
+        </p>
+      </section>
+      <section className="border-t border-border">
+        <h2 className="px-atelier-4 pt-atelier-6 font-display text-atelier-lg md:px-atelier-6">
+          Pied de page, tous les projets
+        </h2>
+        <RidgeFooter
+          name="Atelier du jeudi"
+          detail="Les crêtes prennent la couleur du thème."
+          columns={[
+            {
+              title: "Salles",
+              links: [
+                { label: "Peintures", href: "#peintures" },
+                { label: "Papiers", href: "#papiers" },
+              ],
+            },
+            {
+              title: "Visite",
+              links: [{ label: "Le jeudi", href: "#jeudi" }],
+            },
+            {
+              title: "Atelier",
+              links: [{ label: "Écrire", href: "#ecrire" }],
+            },
+          ]}
+        />
+        <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+          Pied de crêtes
+        </p>
+      </section>
       <section id="attente" className="scroll-mt-0 border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
         <h2 className="font-display text-atelier-lg">Pas encore dessinées</h2>
         <p className="mt-atelier-3 max-w-prose text-text-muted">
