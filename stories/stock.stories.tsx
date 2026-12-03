@@ -1,307 +1,390 @@
+import type { ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { Button } from "../registry/atelier/ui/button/button"
 import { StatusMark } from "../registry/atelier/ui/status-mark/status-mark"
 import { Hero } from "../registry/atelier/sections/hero/hero"
+import { EditorialOpening } from "../registry/atelier/sections/editorial-opening/editorial-opening"
+import { RibbonOpening } from "../registry/atelier/sections/ribbon-opening/ribbon-opening"
+import { ImageCorridor } from "../registry/atelier/sections/image-corridor/image-corridor"
+import { FolderLookbook } from "../registry/atelier/sections/folder-lookbook/folder-lookbook"
+import { ProductRail } from "../registry/atelier/sections/product-rail/product-rail"
 
 type Piece = {
   nom: string
-  statut: "intégré" | "repéré"
+  projet: string
   licence: string
   href: string
   usage: string
 }
 
-const commun: Piece[] = [
-  {
-    nom: "Bouton",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://github.com/faustine-gl/atelier-ui",
-    usage: "Action, dans tous les projets",
-  },
-  {
-    nom: "Marque de statut",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@nrmk13/components/morph-orb",
-    usage: "Dire un chargement ou une attente",
-  },
-  {
-    nom: "Ouverture de page",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@kedhareswer/components/sneaker-product-hero",
-    usage: "Haut de page, le thème change la couleur",
-  },
-]
-
-const sport: Piece[] = [
+const enAttente: Piece[] = [
   {
     nom: "Tableau de série",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/table",
     usage: "Noter une séance",
   },
   {
     nom: "Calendrier de la semaine",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/calendar",
-    usage: "Poser les séances",
+    usage: "Planning de la semaine",
   },
   {
     nom: "Courbes de progression",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/chart",
-    usage: "Suivre l'allure, le volume ou le poids",
+    usage: "Suivi d'allure, de volume ou de poids",
   },
   {
     nom: "Calendrier de saison",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, par composant",
     href: "https://21st.dev/@starc007/components/heat-calendar",
-    usage: "Voir l'année d'entraînement",
+    usage: "Vue de la saison",
   },
   {
     nom: "Barre du bas",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, Magic UI, avec attribution",
     href: "https://magicui.design/docs/components/dock",
     usage: "Navigation sur téléphone",
   },
   {
     nom: "Champs de saisie",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/field",
-    usage: "Saisir une séance ou un repas",
+    usage: "Saisie d'une séance ou d'un repas",
   },
   {
     nom: "Jauge du jour",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, Magic UI, avec attribution",
     href: "https://magicui.design/docs/components/animated-circular-progress-bar",
     usage: "Suivi des repas du jour",
   },
   {
     nom: "Navigation ordinateur",
-    statut: "repéré",
+    projet: "Sport",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/sidebar",
     usage: "Passer d'un écran à l'autre",
   },
-]
-
-const artistes: Piece[] = [
-  {
-    nom: "Couloir d'images",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@helloweblisy/components/endless",
-    usage: "Présenter des peintures",
-  },
-  {
-    nom: "Ouverture éditoriale",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@clevision/components/elias-author-hero",
-    usage: "Structure de page d'accueil",
-  },
-  {
-    nom: "Chemise de portfolio",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@kedhareswer/components/frosted-folder-lookbook",
-    usage: "Ouvrir un portfolio",
-  },
-  {
-    nom: "Ruban d'ouverture",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@kedhareswer/components/helix-ribbon-hero",
-    usage: "Nom et œuvres côte à côte",
-  },
   {
     nom: "Visionneuse d'œuvre",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, avec attribution",
     href: "https://photoswipe.com/",
     usage: "Voir une œuvre en grand",
   },
   {
     nom: "Fiche œuvre",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/dialog",
     usage: "Détail par-dessus une série",
   },
   {
     nom: "Grille de séries",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, par composant",
     href: "https://21st.dev/@my/components/image-gallery",
     usage: "Accueil et séries",
   },
   {
     nom: "Champs de contact",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/field",
     usage: "Écrire sans afficher d'adresse",
   },
   {
     nom: "Section contact",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, par composant",
     href: "https://21st.dev/@kevingirelli/components/contact-form",
     usage: "Nom, message, état d'envoi",
   },
   {
     nom: "Menu mobile",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/sheet",
     usage: "Navigation sur téléphone",
   },
   {
     nom: "Défilement de série",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, avec attribution",
     href: "https://www.embla-carousel.com/",
     usage: "Une œuvre après l'autre",
   },
   {
     nom: "Lignes d'atelier",
-    statut: "repéré",
+    projet: "Artistes",
     licence: "MIT, shadcn",
     href: "https://ui.shadcn.com/docs/components/separator",
     usage: "Horaires et lieu",
   },
 ]
 
-const boutique: Piece[] = [
-  {
-    nom: "Rail de produits",
-    statut: "intégré",
-    licence: "MIT",
-    href: "https://21st.dev/@dhxwhy/components/product-rail-gallery",
-    usage: "Parcourir une boutique",
-  },
-]
-
-function Ligne({ piece }: { piece: Piece }) {
+function Toile({ motif }: { motif: "figure" | "cime" | "table" | "dos" }) {
   return (
-    <li className="flex min-w-0 flex-col gap-atelier-1 border-b border-border py-atelier-3 last:border-b-0">
-      <span className="font-body text-text">{piece.nom}</span>
-      <span className="text-text-muted">
-        {piece.statut}, {piece.licence}. {piece.usage}.
-      </span>
-      <a className="text-text underline underline-offset-4" href={piece.href}>
-        Voir la source
-      </a>
-    </li>
+    <svg viewBox="0 0 3 4" aria-hidden="true" className="block h-full w-full text-accent">
+      {motif === "figure" ? (
+        <>
+          <rect width="3" height="4" fill="currentColor" opacity="0.14" />
+          <rect x="0.7" width="0.9" height="4" fill="currentColor" opacity="0.78" />
+          <rect x="1.9" width="0.28" height="4" fill="currentColor" opacity="0.42" />
+        </>
+      ) : null}
+      {motif === "cime" ? (
+        <>
+          <rect width="3" height="4" fill="currentColor" opacity="0.16" />
+          <polygon points="0,4 1.5,1.15 3,4" fill="currentColor" opacity="0.74" />
+        </>
+      ) : null}
+      {motif === "table" ? (
+        <>
+          <rect width="3" height="4" fill="currentColor" opacity="0.08" />
+          <rect y="1.35" width="3" height="0.7" fill="currentColor" opacity="0.3" />
+          <rect y="2.25" width="3" height="1.75" fill="currentColor" opacity="0.66" />
+        </>
+      ) : null}
+      {motif === "dos" ? (
+        <>
+          <rect width="3" height="4" fill="currentColor" opacity="0.12" />
+          <polygon points="0,0 2.2,0 0,3.1" fill="currentColor" opacity="0.24" />
+          <polygon points="0.4,4 3,0.9 3,4" fill="currentColor" opacity="0.7" />
+        </>
+      ) : null}
+    </svg>
   )
 }
 
-function Melange({
+function Feuille({ motif }: { motif: "cendre" | "trait" | "encre" }) {
+  const label =
+    motif === "cendre"
+      ? "Aplat de cendre sur la feuille"
+      : motif === "trait"
+        ? "Traits posés sur la feuille"
+        : "Lavis d'encre en deux blocs"
+  return (
+    <svg viewBox="0 0 8 5" role="img" aria-label={label} className="bg-surface text-accent">
+      {motif === "cendre" ? (
+        <>
+          <rect width="8" height="5" fill="currentColor" opacity="0.08" />
+          <circle cx="3.2" cy="2.6" r="1.4" fill="currentColor" opacity="0.35" />
+          <circle cx="4.8" cy="2.2" r="1.1" fill="currentColor" opacity="0.55" />
+        </>
+      ) : null}
+      {motif === "trait" ? (
+        <>
+          <rect width="8" height="5" fill="currentColor" opacity="0.06" />
+          <path d="M1 3.4 H7 M1.4 1.6 L6.2 4" fill="none" stroke="currentColor" strokeWidth="0.12" />
+        </>
+      ) : null}
+      {motif === "encre" ? (
+        <>
+          <rect width="8" height="5" fill="currentColor" opacity="0.08" />
+          <rect x="1" y="0.8" width="3.2" height="3.4" fill="currentColor" opacity="0.45" />
+          <rect x="3.4" y="1.6" width="2.6" height="1.8" fill="currentColor" opacity="0.22" />
+        </>
+      ) : null}
+    </svg>
+  )
+}
+
+function Vetement({ forme }: { forme: "manteau" | "chemise" | "pantalon" | "robe" }) {
+  return (
+    <svg viewBox="0 0 4 4" aria-hidden="true" className="h-auto w-full rounded-control bg-surface text-accent">
+      <rect width="4" height="4" fill="currentColor" opacity="0.12" />
+      {forme === "manteau" ? (
+        <path d="M0.5 1.2 L1.4 0.7 H2.6 L3.5 1.2 L3.3 3.5 H0.7 Z" fill="none" stroke="currentColor" strokeWidth="0.08" />
+      ) : null}
+      {forme === "chemise" ? (
+        <path d="M1.4 0.6 L2 1.1 L2.6 0.6 M1.2 1.2 H2.8 L3 3.5 H1 Z" fill="none" stroke="currentColor" strokeWidth="0.08" />
+      ) : null}
+      {forme === "pantalon" ? (
+        <path d="M1.2 0.8 H1.9 L2 3.5 H1.3 Z M2.1 0.8 H2.8 L2.7 3.5 H2 Z" fill="none" stroke="currentColor" strokeWidth="0.08" />
+      ) : null}
+      {forme === "robe" ? (
+        <path d="M1.5 0.7 H2.5 L3.2 3.5 H0.8 Z" fill="none" stroke="currentColor" strokeWidth="0.08" />
+      ) : null}
+    </svg>
+  )
+}
+
+function Seance() {
+  return (
+    <svg viewBox="0 0 4 3" role="img" aria-label="Piste de la séance, trois longueurs" className="bg-surface text-accent">
+      <rect width="4" height="3" fill="currentColor" opacity="0.12" />
+      <path d="M0.4 2.2 H3.6 M0.4 1.5 H2.4 M0.4 0.8 H1.6" fill="none" stroke="currentColor" strokeWidth="0.12" />
+    </svg>
+  )
+}
+
+function Legende({ children }: { children: string }) {
+  return (
+    <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+      {children}
+    </p>
+  )
+}
+
+function Projet({
+  id,
   theme,
   titre,
-  texte,
-  action,
-  statut,
+  children,
 }: {
+  id: string
   theme: string
   titre: string
-  texte: string
-  action: string
-  statut: string
+  children: ReactNode
 }) {
   return (
-    <div data-theme={theme} className="min-w-0 bg-surface text-text">
-      <Hero title={titre} variant="editorial">
-        {texte}
-      </Hero>
-      <div className="flex flex-wrap items-center gap-atelier-3 border-t border-border bg-surface p-atelier-4">
-        <Button>{action}</Button>
-        <Button variant="secondary">Garder pour plus tard</Button>
-        <StatusMark status="busy" label={statut} />
-      </div>
-    </div>
+    <section id={id} data-theme={theme} className="scroll-mt-0 border-t border-border bg-surface text-text">
+      <h2 className="border-b border-border px-atelier-4 py-atelier-4 font-display text-atelier-lg md:px-atelier-6">
+        {titre}
+      </h2>
+      {children}
+    </section>
   )
 }
 
 function Stock() {
   return (
     <div className="bg-surface font-body text-text">
-      <header className="border-b border-border p-atelier-4 md:p-atelier-6">
-        <h1 className="font-display text-atelier-lg">Le stock, thèmes et pièces</h1>
+      <header className="px-atelier-4 py-atelier-6 md:px-atelier-6">
+        <h1 className="font-display text-atelier-lg">Le stock</h1>
         <p className="mt-atelier-3 max-w-prose text-text-muted">
-          Deux projets côte à côte. Les pièces déjà codées sont dessinées dans
-          chaque thème. Les pièces repérées restent des lignes, avec leur
-          licence, jusqu'à un message pour les intégrer.
+          Trois projets, dessinés avec leurs pièces. Le thème change la couleur. En bas, les pièces qui ne sont pas encore codées.
+        </p>
+        <p className="mt-atelier-4 flex flex-wrap gap-x-atelier-4 gap-y-atelier-2">
+          <a className="underline underline-offset-4" href="#artistes">Artistes</a>
+          <a className="underline underline-offset-4" href="#sport">Sport</a>
+          <a className="underline underline-offset-4" href="#boutique">Boutique</a>
+          <a className="underline underline-offset-4" href="#attente">Pas encore dessinées</a>
         </p>
       </header>
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        <section className="min-w-0 border-b border-border lg:border-r lg:border-b-0">
-          <h2 className="border-b border-border p-atelier-4 font-display text-atelier-md">
-            Sport, cobalt et citron
-          </h2>
-          <Melange
-            theme="sport"
-            titre="Ouverture du site de sport"
-            texte="Le panneau prend le cobalt. Le second plan des boutons secondaires prend le citron."
-            action="Enregistrer la séance"
-            statut="Lecture de la séance en cours"
-          />
-          <h3 className="px-atelier-4 pt-atelier-5 font-body text-text">
-            Pièces prévues pour le sport
-          </h3>
-          <ul className="px-atelier-4">
-            {sport.map((piece) => (
-              <Ligne key={piece.nom} piece={piece} />
-            ))}
-          </ul>
-        </section>
-        <section className="min-w-0">
-          <h2 className="border-b border-border p-atelier-4 font-display text-atelier-md">
-            Artistes, mur d'atelier
-          </h2>
-          <Melange
-            theme="artistes"
-            titre="Ouverture du mur d'atelier"
-            texte="Le panneau prend le vert d'accord. Le mur et l'encre restent calmes pour laisser les œuvres."
-            action="Voir les œuvres"
-            statut="Série en cours de lecture"
-          />
-          <h3 className="px-atelier-4 pt-atelier-5 font-body text-text">
-            Pièces prévues pour les artistes
-          </h3>
-          <ul className="px-atelier-4">
-            {artistes.map((piece) => (
-              <Ligne key={piece.nom} piece={piece} />
-            ))}
-          </ul>
-        </section>
-      </div>
-      <section className="border-t border-border p-atelier-4 md:p-atelier-6">
-        <h2 className="font-display text-atelier-md">Pièces communes, déjà codées</h2>
-        <p className="mt-atelier-2 max-w-prose text-text-muted">
-          Elles apparaissent dans les deux colonnes. Seul le thème change.
+
+      <Projet id="artistes" theme="artistes" titre="Artistes, mur d'atelier">
+        <RibbonOpening
+          name="Atelier des peintres"
+          disposition="cote"
+          works={[
+            { id: "figure", title: "Figure debout contre le mur", media: <Toile motif="figure" /> },
+            { id: "cime", title: "Cime verte après l'averse", media: <Toile motif="cime" /> },
+            { id: "table", title: "Table près de la fenêtre nord", media: <Toile motif="table" /> },
+            { id: "dos", title: "Portrait de dos au matin", media: <Toile motif="dos" /> },
+          ]}
+        >
+          Le nom reste à côté des toiles. Chaque titre est déjà écrit.
+        </RibbonOpening>
+        <Legende>Ruban d'ouverture</Legende>
+
+        <EditorialOpening
+          title="La salle est ouverte le jeudi"
+          variant="band"
+          media={<Toile motif="cime" />}
+          entries={[
+            { title: "Série en cours", detail: "Quatre toiles au mur nord" },
+            { title: "Visite de l'atelier", detail: "Sur rendez-vous, l'après-midi" },
+            { title: "Voir les peintures", detail: "Juste en dessous", href: "#peintures" },
+          ]}
+        >
+          Le bandeau prend le vert d'accord. Le titre traverse la page, le texte reste à côté du visuel.
+        </EditorialOpening>
+        <Legende>Ouverture éditoriale</Legende>
+
+        <div id="peintures">
+          <ImageCorridor
+            title="Peintures accrochées dans l'atelier"
+            variant="grid"
+            works={[
+              { title: "Figure debout contre le mur d'atelier", detail: "Huile sur toile, format vertical", media: <Toile motif="figure" /> },
+              { title: "Cime verte après l'averse", detail: "Huile sur toile, format paysage", media: <Toile motif="cime" /> },
+              { title: "Table près de la fenêtre nord", detail: "Huile sur toile, format presque carré", media: <Toile motif="table" /> },
+            ]}
+          >
+            Chaque toile reste en place, avec son titre juste en dessous.
+          </ImageCorridor>
+        </div>
+        <Legende>Couloir d'images, grille</Legende>
+
+        <FolderLookbook
+          title="Chemise des travaux sur papier"
+          variant="eventail"
+          defaultOpen
+          works={[
+            { title: "Cendre déposée sur papier vergé", media: <Feuille motif="cendre" /> },
+            { title: "Trait du matin dans l'atelier nord", media: <Feuille motif="trait" /> },
+            { title: "Encre diluée le long des quais", media: <Feuille motif="encre" /> },
+          ]}
+        />
+        <Legende>Chemise de portfolio, ouverte</Legende>
+      </Projet>
+
+      <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">
+        <Hero
+          title="La séance du matin est prête"
+          variant="media"
+          media={<Seance />}
+          action={
+            <>
+              <Button>Enregistrer la séance</Button>
+              <Button variant="secondary">Garder pour plus tard</Button>
+            </>
+          }
+        >
+          Le panneau prend le cobalt. Le second bouton prend le citron.
+        </Hero>
+        <div className="flex flex-wrap items-center gap-atelier-4 border-t border-border px-atelier-4 py-atelier-4 md:px-atelier-6">
+          <StatusMark status="busy" label="Lecture de la séance en cours" />
+          <StatusMark status="done" label="Séance enregistrée" />
+          <StatusMark status="idle" label="En attente de la séance suivante" />
+        </div>
+        <Legende>Ouverture de page, bouton, marque de statut</Legende>
+      </Projet>
+
+      <Projet id="boutique" theme="neutre" titre="Boutique, thème neutre en attendant">
+        <ProductRail
+          title="Pièces de la boutique sur le rail"
+          variant="fitting"
+          products={[
+            { id: "manteau", name: "Manteau croisé en laine", price: "Prix fictif : cent vingt euros", media: <Vetement forme="manteau" /> },
+            { id: "chemise", name: "Chemise à col officier", price: "Prix fictif : soixante-quatre euros", media: <Vetement forme="chemise" /> },
+            { id: "pantalon", name: "Pantalon à pinces", price: "Prix fictif : quatre-vingt-dix euros", media: <Vetement forme="pantalon" /> },
+            { id: "robe", name: "Robe droite en toile", price: "Prix fictif : cent quarante euros", media: <Vetement forme="robe" /> },
+          ]}
+        >
+          La pièce retenue est en grand. Les autres restent sur le rail, avec leur nom.
+        </ProductRail>
+        <Legende>Rail de produits</Legende>
+      </Projet>
+
+      <section id="attente" className="scroll-mt-0 border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
+        <h2 className="font-display text-atelier-lg">Pas encore dessinées</h2>
+        <p className="mt-atelier-3 max-w-prose text-text-muted">
+          Ces pièces sont repérées. Elles n'ont pas de dessin tant qu'un message ne demande pas de les intégrer.
         </p>
-        <ul>
-          {commun.map((piece) => (
-            <Ligne key={piece.nom} piece={piece} />
-          ))}
-        </ul>
-      </section>
-      <section className="border-t border-border p-atelier-4 md:p-atelier-6">
-        <h2 className="font-display text-atelier-md">Boutique, thème encore à choisir</h2>
-        <ul>
-          {boutique.map((piece) => (
-            <Ligne key={piece.nom} piece={piece} />
+        <ul className="mt-atelier-4 max-w-3xl">
+          {enAttente.map((piece) => (
+            <li key={piece.nom} className="border-b border-border py-atelier-3">
+              <a className="underline underline-offset-4" href={piece.href}>
+                {piece.nom}
+              </a>
+              <span className="text-text-muted">
+                {" "}
+                {piece.projet}. {piece.licence}. {piece.usage}.
+              </span>
+            </li>
           ))}
         </ul>
       </section>
