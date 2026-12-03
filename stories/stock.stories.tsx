@@ -31,6 +31,7 @@ import { SiteHeader } from "../registry/atelier/sections/site-header/site-header
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
 import { CookieConsent } from "../registry/atelier/sections/cookie-consent/cookie-consent"
 import { FaqList } from "../registry/atelier/sections/faq-list/faq-list"
+import { NotFound } from "../registry/atelier/sections/not-found/not-found"
 
 type Piece = {
   nom: string
@@ -333,6 +334,15 @@ function Stock() {
       />
       <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
         Questions
+      </p>
+      <NotFound
+        title="Cette adresse n'ouvre rien"
+        action={<a href="#artistes">Revenir aux salles</a>}
+      >
+        La page demandée n'est pas dans l'atelier.
+      </NotFound>
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Page introuvable
       </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
