@@ -284,6 +284,62 @@
           "target": "@components/sections/image-corridor.tsx"
         }
       ]
+    },
+    {
+      "name": "immersive-opening",
+      "type": "registry:block",
+      "title": "Ouverture immersive",
+      "description": "Un visuel grandit pendant la descente. Le titre reste lisible et la page continue.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@arunachalam/components/scroll-expansion-hero",
+        "licence": "MIT",
+        "auteurSource": "Arunachalam"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@arunachalam/components/scroll-expansion-hero — auteur Arunachalam, vérifié le 3 décembre 2026. Importer les jetons. Le défilement de la page n'est pas bloqué. Le titre est lisible dès le chargement.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/immersive-opening/immersive-opening.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/immersive-opening.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilted-gallery",
+      "type": "registry:block",
+      "title": "Galerie penchée",
+      "description": "Une rangée d'œuvres s'incline et avance. Les titres restent dans une liste à l'arrêt.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@ruixen.ui/components/tilted-grid-hero",
+        "licence": "MIT",
+        "auteurSource": "Ruixen"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@ruixen.ui/components/tilted-grid-hero — auteur Ruixen, vérifié le 3 décembre 2026. Importer les jetons. La liste des œuvres reste accessible. Le défilement s'arrête si le mouvement est réduit.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/tilted-gallery/tilted-gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/tilted-gallery.tsx"
+        }
+      ]
     }
   ]
 }

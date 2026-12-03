@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -101,6 +101,8 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/product-rail.tsx"),
     path.join(project, "src/components/sections/folder-lookbook.tsx"),
     path.join(project, "src/components/sections/image-corridor.tsx"),
+    path.join(project, "src/components/sections/immersive-opening.tsx"),
+    path.join(project, "src/components/sections/tilted-gallery.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -221,6 +223,29 @@ async function assertInstalled(project) {
   if (corridor.includes("next/")) {
     throw new Error("Le couloir d'images installé importe next/*.")
   }
+  const immersive = await readFile(
+    path.join(project, "src/components/sections/immersive-opening.tsx"),
+    "utf8",
+  )
+  if (!immersive.includes("21st.dev/@arunachalam/components/scroll-expansion-hero")) {
+    throw new Error("L'ouverture immersive installée n'a pas le lien vers la source.")
+  }
+  if (immersive.includes("next/")) {
+    throw new Error("L'ouverture immersive installée importe next/*.")
+  }
+  const tilted = await readFile(
+    path.join(project, "src/components/sections/tilted-gallery.tsx"),
+    "utf8",
+  )
+  if (!tilted.includes("21st.dev/@ruixen.ui/components/tilted-grid-hero")) {
+    throw new Error("La galerie penchée installée n'a pas le lien vers la source.")
+  }
+  if (!tilted.includes("Liste des œuvres")) {
+    throw new Error("La galerie penchée installée n'a pas la liste à l'arrêt.")
+  }
+  if (tilted.includes("next/")) {
+    throw new Error("La galerie penchée installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -248,10 +273,12 @@ async function main() {
       const rail = `faustine-gl/atelier-ui/product-rail${suffix}`
       const folder = `faustine-gl/atelier-ui/folder-lookbook${suffix}`
       const corridor = `faustine-gl/atelier-ui/image-corridor${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}`)
+      const immersive = `faustine-gl/atelier-ui/immersive-opening${suffix}`
+      const tilted = `faustine-gl/atelier-ui/tilted-gallery${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -280,6 +307,8 @@ async function main() {
           `http://127.0.0.1:${port}/product-rail.json`,
           `http://127.0.0.1:${port}/folder-lookbook.json`,
           `http://127.0.0.1:${port}/image-corridor.json`,
+          `http://127.0.0.1:${port}/immersive-opening.json`,
+          `http://127.0.0.1:${port}/tilted-gallery.json`,
           "-c",
           project,
           "--yes",

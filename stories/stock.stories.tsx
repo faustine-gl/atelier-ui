@@ -9,6 +9,8 @@ import { RibbonOpening } from "../registry/atelier/sections/ribbon-opening/ribbo
 import { ImageCorridor } from "../registry/atelier/sections/image-corridor/image-corridor"
 import { FolderLookbook } from "../registry/atelier/sections/folder-lookbook/folder-lookbook"
 import { ProductRail } from "../registry/atelier/sections/product-rail/product-rail"
+import { ImmersiveOpening } from "../registry/atelier/sections/immersive-opening/immersive-opening"
+import { TiltedGallery } from "../registry/atelier/sections/tilted-gallery/tilted-gallery"
 
 type Piece = {
   nom: string
@@ -329,6 +331,25 @@ function Stock() {
           ]}
         />
         <Legende>Chemise de portfolio, ouverte</Legende>
+
+        <ImmersiveOpening
+          title="La salle s'ouvre"
+          detail="La toile grandit pendant la descente."
+          media={<Toile motif="cime" />}
+        />
+        <Legende>Ouverture immersive</Legende>
+
+        <TiltedGallery
+          title="La galerie avance"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        >
+          Les œuvres défilent. Leurs titres restent en liste.
+        </TiltedGallery>
+        <Legende>Galerie penchée</Legende>
       </Projet>
 
       <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">

@@ -63,6 +63,7 @@ Faustine envoie un composant par message. Elle ne remplit que `docs/modele-deman
 - Un message qui demande d'ajouter plusieurs composants : un agent par composant, chacun sa branche et sa pull request. Les fichiers communs (`registry.json`, `INVENTAIRE.md`, le sélecteur de thème) restent à l'agent de cette conversation, qui assemble et fusionne. Faustine ne touche pas à git.
 - Un message qui liste des idées sans demander de les coder : une ligne **repéré** dans `INVENTAIRE.md`, sans code.
 - Si un champ manque ou reste flou, choisir une solution raisonnable et la noter. Ne bloquer que pour la licence.
+- Donner un avis à chaque pièce, et rediriger si le geste utile se perd dans le reste : garder ce qui sert le projet, laisser de côté ce qui bloque la page, cache le texte, ou copie la démo.
 
 La marche à suivre détaillée reste `docs/integrer-un-composant.md`.
 
