@@ -12,11 +12,10 @@ const rows = [
 function Nuancier() {
   return (
     <div className="font-body text-text">
-      <h1 className="font-display text-atelier-lg">Jetons du thème neutre</h1>
+      <h1 className="font-display text-atelier-lg">Jetons du thème affiché</h1>
       <p className="mt-atelier-3 max-w-prose text-text-muted">
-        Decode, Artistes et Loyal-e sont des brouillons. Le sélecteur de thème
-        les active. Aucune couleur de marque n'est définie tant que le projet
-        n'a pas rempli son fichier.
+        Sport et Artistes ont leurs couleurs. Decode et Loyal-e sont encore
+        des brouillons : le sélecteur les active, le neutre reste en place.
       </p>
       <ul className="mt-atelier-5 border-y border-border">
         {rows.map((row) => (

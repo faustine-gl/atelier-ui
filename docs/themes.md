@@ -40,22 +40,27 @@ Importer `tokens.css` au premier niveau de la feuille, pas à l'intérieur d'un 
 @import "./styles/atelier/themes/decode.css";
 ```
 
-Un projet n'importe que son thème. Le catalogue Storybook, lui, importe les trois brouillons pour pouvoir les sélectionner.
+Un projet n'importe que son thème. Le catalogue Storybook importe tous les thèmes pour pouvoir les sélectionner. Sport et Artistes ne partagent pas de couleurs : ce sont deux projets distincts.
 
-## Brouillons déjà présents
+## Thèmes présents
 
 | Projet | Fichier | Attribut | État |
 | --- | --- | --- | --- |
 | Neutre | `tokens.css` | `neutre` (et `:root`) | Défaut, blanc et gris |
+| Sport | `themes/sport.css` | `sport` | Cobalt et citron, police Archivo |
+| Artistes | `themes/artistes.css` | `artistes` | Mur d'atelier, Helvetica Neue puis Source Sans 3 |
 | Decode | `themes/decode.css` | `decode` | Brouillon vide |
-| Artistes | `themes/artistes.css` | `artistes` | Brouillon vide |
 | Loyal-e | `themes/loyal-e.css` | `loyal-e` | Brouillon vide |
 
-Les trois fichiers de projet sont vides volontairement. Les couleurs et les polices réelles n'ont pas été recopiées depuis d'autres dépôts, pour ne pas deviner. Quand Faustine fournit une valeur (ou désigne le fichier qui fait foi), on remplit le brouillon. Pas avant.
+Sport : page `#F5F6FB`, texte nuit `#141A4A`, accent cobalt `#5568EC` avec texte blanc, second plan citron `#E8F26A` avec le texte nuit. Le survol de l'accent est `#3E4CC4`, pour garder le blanc lisible. Contraste AA vérifié le 3 décembre 2026.
+
+Artistes : mur `#ECEEEA`, encre `#1A1C19`, second plan cimaises `#F7F7F5`, accent accord `#24543A` avec texte blanc. La police demandée est Helvetica Neue. Si elle n'est pas installée, Source Sans 3 (libre) prend le relais, puis Arial.
+
+Decode et Loyal-e restent vides. On ne devine pas leurs couleurs.
 
 ## Storybook
 
-La barre d'outils a un sélecteur : Neutre, Decode, Artistes, Loyal-e. Il pose `data-theme` sur la page. Les brouillons vides ressemblent au neutre. C'est attendu.
+La barre d'outils a un sélecteur : Neutre, Sport, Artistes, Decode, Loyal-e. Il pose `data-theme` sur la page. Les brouillons vides ressemblent au neutre. C'est attendu.
 
 Pour ajouter un thème au sélecteur, compléter `themes` dans `.storybook/preview.tsx` et importer le fichier CSS dans `src/atelier.css`.
 

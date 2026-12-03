@@ -8,8 +8,9 @@ const preview: Preview = {
     withThemeByDataAttribute({
       themes: {
         Neutre: "neutre",
+        Sport: "sport",
+        Artistes: "artistes",
         "Decode, brouillon": "decode",
-        "Artistes, brouillon": "artistes",
         "Loyal-e, brouillon": "loyal-e",
       },
       defaultTheme: "Neutre",
