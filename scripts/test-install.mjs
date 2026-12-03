@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -98,6 +98,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/ui/status-mark.tsx"),
     path.join(project, "src/components/sections/editorial-opening.tsx"),
     path.join(project, "src/components/sections/ribbon-opening.tsx"),
+    path.join(project, "src/components/sections/product-rail.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -179,6 +180,19 @@ async function assertInstalled(project) {
   if (ribbon.includes("next/")) {
     throw new Error("Le ruban installé importe next/*.")
   }
+  const rail = await readFile(
+    path.join(project, "src/components/sections/product-rail.tsx"),
+    "utf8",
+  )
+  if (!rail.includes("21st.dev/@dhxwhy/components/product-rail-gallery")) {
+    throw new Error("Le rail de produits installé n'a pas le lien vers la source.")
+  }
+  if (!rail.includes('role="listbox"')) {
+    throw new Error("Le rail de produits installé n'a pas de liste au clavier.")
+  }
+  if (rail.includes("next/")) {
+    throw new Error("Le rail de produits installé importe next/*.")
+  }
 }
 
 async function main() {
@@ -203,10 +217,11 @@ async function main() {
       const mark = `faustine-gl/atelier-ui/status-mark${suffix}`
       const opening = `faustine-gl/atelier-ui/editorial-opening${suffix}`
       const ribbon = `faustine-gl/atelier-ui/ribbon-opening${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}`)
+      const rail = `faustine-gl/atelier-ui/product-rail${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -232,6 +247,7 @@ async function main() {
           `http://127.0.0.1:${port}/status-mark.json`,
           `http://127.0.0.1:${port}/editorial-opening.json`,
           `http://127.0.0.1:${port}/ribbon-opening.json`,
+          `http://127.0.0.1:${port}/product-rail.json`,
           "-c",
           project,
           "--yes",
