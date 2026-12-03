@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -99,6 +99,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/editorial-opening.tsx"),
     path.join(project, "src/components/sections/ribbon-opening.tsx"),
     path.join(project, "src/components/sections/product-rail.tsx"),
+    path.join(project, "src/components/sections/folder-lookbook.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -193,6 +194,19 @@ async function assertInstalled(project) {
   if (rail.includes("next/")) {
     throw new Error("Le rail de produits installé importe next/*.")
   }
+  const folder = await readFile(
+    path.join(project, "src/components/sections/folder-lookbook.tsx"),
+    "utf8",
+  )
+  if (!folder.includes("21st.dev/@kedhareswer/components/frosted-folder-lookbook")) {
+    throw new Error("La chemise de portfolio installée n'a pas le lien vers la source.")
+  }
+  if (!folder.includes("aria-expanded")) {
+    throw new Error("La chemise de portfolio installée n'expose pas l'état ouvert.")
+  }
+  if (folder.includes("next/")) {
+    throw new Error("La chemise de portfolio installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -218,10 +232,11 @@ async function main() {
       const opening = `faustine-gl/atelier-ui/editorial-opening${suffix}`
       const ribbon = `faustine-gl/atelier-ui/ribbon-opening${suffix}`
       const rail = `faustine-gl/atelier-ui/product-rail${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}`)
+      const folder = `faustine-gl/atelier-ui/folder-lookbook${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -248,6 +263,7 @@ async function main() {
           `http://127.0.0.1:${port}/editorial-opening.json`,
           `http://127.0.0.1:${port}/ribbon-opening.json`,
           `http://127.0.0.1:${port}/product-rail.json`,
+          `http://127.0.0.1:${port}/folder-lookbook.json`,
           "-c",
           project,
           "--yes",
