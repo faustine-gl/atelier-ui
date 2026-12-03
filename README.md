@@ -67,7 +67,7 @@ npm run build-storybook
 
 La première page du catalogue s'appelle « Le stock ». Elle montre Sport et Artistes côte à côte, avec les pièces déjà codées et celles qui sont seulement repérées.
 
-Le catalogue n'est pas hébergé. Le build suffit à vérifier qu'il se construit.
+Le catalogue public est sur [https://faustine-gl.github.io/atelier-ui/](https://faustine-gl.github.io/atelier-ui/). La première page est « Le stock ».
 
 ## Vérifier le dépôt
 

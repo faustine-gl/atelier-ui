@@ -256,6 +256,34 @@
           "target": "@components/sections/folder-lookbook.tsx"
         }
       ]
+    },
+    {
+      "name": "image-corridor",
+      "type": "registry:block",
+      "title": "Couloir d'images",
+      "description": "Série de peintures en grille, ou en bande qui défile avec la même liste à l'arrêt dessous.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@helloweblisy/components/endless",
+        "licence": "MIT",
+        "auteurSource": "Weblisy"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@helloweblisy/components/endless — auteur Weblisy, vérifié le 3 décembre 2026. Importer les jetons. La liste des œuvres reste accessible. Le défilement s'arrête si le mouvement est réduit.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/image-corridor/image-corridor.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/image-corridor.tsx"
+        }
+      ]
     }
   ]
 }

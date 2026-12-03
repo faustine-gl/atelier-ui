@@ -98,7 +98,7 @@ const sport: Piece[] = [
 const artistes: Piece[] = [
   {
     nom: "Couloir d'images",
-    statut: "repéré",
+    statut: "intégré",
     licence: "MIT",
     href: "https://21st.dev/@helloweblisy/components/endless",
     usage: "Présenter des peintures",
