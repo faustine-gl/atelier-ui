@@ -23,6 +23,7 @@ import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-g
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
+import { CookieConsent } from "../registry/atelier/sections/cookie-consent/cookie-consent"
 
 type Piece = {
   nom: string
@@ -303,6 +304,18 @@ function Stock() {
       <ContactForm title="Écrire à l'atelier" />
       <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
         Contact
+      </p>
+      <CookieConsent
+        title="Cookies"
+        description="Le bandeau reste ouvert tant qu'aucun choix n'est enregistré."
+        categories={[
+          { id: "necessaires", name: "Nécessaires", description: "Session.", required: true },
+          { id: "mesure", name: "Mesure", description: "Visites." },
+        ]}
+        storageKey="atelier-stock-cookies"
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Cookies
       </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
