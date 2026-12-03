@@ -788,6 +788,34 @@
           "target": "@components/sections/artwork-viewer.tsx"
         }
       ]
+    },
+    {
+      "name": "link-footer",
+      "type": "registry:block",
+      "title": "Pied de liens",
+      "description": "Nom, colonnes de liens visibles tout de suite, et une note.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@ln-dev7/components/footer-17",
+        "licence": "MIT",
+        "auteurSource": "ln-dev7"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@ln-dev7/components/footer-17 — auteur ln-dev7, vérifié le 3 décembre 2026. Importer les jetons. Les liens sont dans la page dès le premier affichage.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/link-footer/link-footer.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/link-footer.tsx"
+        }
+      ]
     }
   ]
 }
