@@ -1,6 +1,6 @@
 # Modèle de demande de composant
 
-Un message, un composant. Copier ces lignes :
+Pour un seul composant, copier ces lignes. Pour en ajouter plusieurs d'un coup, envoyer plusieurs blocs : un agent s'occupe de chacun.
 
 ```text
 Lien : <URL>

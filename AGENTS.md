@@ -60,7 +60,8 @@ Faustine envoie un composant par message. Elle ne remplit que `docs/modele-deman
 - Réécrire avec les jetons et des variantes. Tenir sur mobile. Accessibilité. Règles anti-IA.
 - Ajouter la ligne dans `INVENTAIRE.md` et une story dans Storybook, puis la fiche et l'entrée du registre.
 - Fusionner soi-même. Finir le compte rendu par **Prochaines étapes**.
-- Un message = un composant. Une autre idée dans le même message va dans `INVENTAIRE.md` avec le statut **repéré**, sans être codée.
+- Un message qui demande d'ajouter plusieurs composants : un agent par composant, chacun sa branche et sa pull request. Les fichiers communs (`registry.json`, `INVENTAIRE.md`, le sélecteur de thème) restent à l'agent de cette conversation, qui assemble et fusionne. Faustine ne touche pas à git.
+- Un message qui liste des idées sans demander de les coder : une ligne **repéré** dans `INVENTAIRE.md`, sans code.
 - Si un champ manque ou reste flou, choisir une solution raisonnable et la noter. Ne bloquer que pour la licence.
 
 La marche à suivre détaillée reste `docs/integrer-un-composant.md`.

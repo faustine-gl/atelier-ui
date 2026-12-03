@@ -93,6 +93,7 @@ async function assertInstalled(project) {
     path.join(project, "src/styles/atelier/themes/decode.css"),
     path.join(project, "src/styles/atelier/themes/artistes.css"),
     path.join(project, "src/styles/atelier/themes/loyal-e.css"),
+    path.join(project, "src/styles/atelier/themes/sport.css"),
     path.join(project, "src/components/sections/hero.tsx"),
     path.join(project, "src/components/ui/status-mark.tsx"),
   ]
@@ -115,6 +116,20 @@ async function assertInstalled(project) {
   )
   if (!tokens.includes("--color-surface") || !tokens.includes('[data-theme="neutre"]')) {
     throw new Error("Les jetons installés ne contiennent pas le thème neutre.")
+  }
+  const sport = await readFile(
+    path.join(project, "src/styles/atelier/themes/sport.css"),
+    "utf8",
+  )
+  const artistes = await readFile(
+    path.join(project, "src/styles/atelier/themes/artistes.css"),
+    "utf8",
+  )
+  if (!sport.includes("#5568ec") || !sport.includes("#e8f26a") || !sport.includes("Archivo")) {
+    throw new Error("Le thème sport installé n'a pas le cobalt, le citron ou Archivo.")
+  }
+  if (!artistes.includes("#eceeea") || !artistes.includes("Helvetica Neue")) {
+    throw new Error("Le thème artistes installé n'a pas le mur ou Helvetica Neue.")
   }
   const hero = await readFile(
     path.join(project, "src/components/sections/hero.tsx"),

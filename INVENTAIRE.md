@@ -18,6 +18,22 @@ Liste vivante. Une ligne par trouvaille, avant même d'écrire du code. Les stat
 | Chemise de portfolio | https://21st.dev/@kedhareswer/components/frosted-folder-lookbook | Kedhareswer Naidu | MIT | section | repéré | Portfolio d'artistes, type d'artiste encore ouvert. | Même message. Pas codé. Licence lue. |
 | Rail de produits | https://21st.dev/@dhxwhy/components/product-rail-gallery | DHxWhy | MIT | section | repéré | E-commerce, pour se projeter dans une boutique. | Même message. Pas codé. Licence lue. |
 | Ruban d'ouverture | https://21st.dev/@kedhareswer/components/helix-ribbon-hero | Kedhareswer Naidu | MIT | section | repéré | Plusieurs projets possibles, d'abord imaginé pour un artiste. | Même message. Pas codé. Licence lue. |
+| Tableau de série | https://ui.shadcn.com/docs/components/table | shadcn | MIT, shadcn | à préciser | repéré | Sport, écran de séance. | Page de sourcing du 3 décembre 2026. Pas codé. |
+| Calendrier de la semaine | https://ui.shadcn.com/docs/components/calendar | shadcn | MIT, shadcn | à préciser | repéré | Sport, planning de la semaine. | Page de sourcing. Pas codé. |
+| Courbes de progression | https://ui.shadcn.com/docs/components/chart | shadcn | MIT, shadcn | à préciser | repéré | Sport, suivi d'allure, de volume ou de poids. | Page de sourcing. Pas codé. Les chiffres devront avoir une source. |
+| Calendrier de saison | https://21st.dev/@starc007/components/heat-calendar | Saurabh | MIT, par composant | à préciser | repéré | Sport, vue de la saison. | Page de sourcing. Pas codé. |
+| Barre du bas | https://magicui.design/docs/components/dock | Magic UI | MIT, Magic UI, avec attribution | à préciser | repéré | Sport, navigation sur téléphone. | Page de sourcing. Pas codé. |
+| Champs de saisie | https://ui.shadcn.com/docs/components/field | shadcn | MIT, shadcn | à préciser | repéré | Sport, saisie d'une séance ou d'un repas. | Page de sourcing. Pas codé. |
+| Jauge du jour | https://magicui.design/docs/components/animated-circular-progress-bar | Magic UI | MIT, Magic UI, avec attribution | à préciser | repéré | Sport, suivi des repas du jour. | Page de sourcing. Pas codé. À dépouiller de toute lueur. |
+| Navigation ordinateur | https://ui.shadcn.com/docs/components/sidebar | shadcn | MIT, shadcn | à préciser | repéré | Sport, navigation sur ordinateur. | Page de sourcing. Pas codé. |
+| Visionneuse d'œuvre | https://photoswipe.com/ | PhotoSwipe | MIT, avec attribution | à préciser | repéré | Artistes, fiche œuvre. | Page de sourcing. Pas codé. |
+| Fiche œuvre | https://ui.shadcn.com/docs/components/dialog | shadcn | MIT, shadcn | à préciser | repéré | Artistes, fiche par-dessus une série. | Page de sourcing. Pas codé. |
+| Grille de séries | https://21st.dev/@my/components/image-gallery | Mark Yo | MIT, par composant | à préciser | repéré | Artistes, accueil et séries. | Page de sourcing. Pas codé. Retirer les pastilles de filtre et le zoom au survol. |
+| Champs de contact | https://ui.shadcn.com/docs/components/field | shadcn | MIT, shadcn | à préciser | repéré | Artistes, page de contact. | Page de sourcing. Pas codé. Ne pas afficher d'adresse e-mail. |
+| Section contact | https://21st.dev/@kevingirelli/components/contact-form | kevingirelli | MIT, par composant | à préciser | repéré | Artistes, page de contact. | Page de sourcing. Pas codé. Retirer la carte et l'adresse visible. |
+| Menu mobile | https://ui.shadcn.com/docs/components/sheet | shadcn | MIT, shadcn | à préciser | repéré | Artistes, navigation sur téléphone. | Page de sourcing. Pas codé. |
+| Défilement de série | https://www.embla-carousel.com/ | Embla | MIT, avec attribution | à préciser | repéré | Artistes, parcourir une série. | Page de sourcing. Pas codé. |
+| Lignes d'atelier | https://ui.shadcn.com/docs/components/separator | shadcn | MIT, shadcn | à préciser | repéré | Artistes, horaires et lieu. | Page de sourcing. Pas codé. |
 
 Niveau : `primitive`, `bloc` ou `section`.
 
