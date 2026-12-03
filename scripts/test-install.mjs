@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -97,6 +97,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/hero.tsx"),
     path.join(project, "src/components/ui/status-mark.tsx"),
     path.join(project, "src/components/sections/editorial-opening.tsx"),
+    path.join(project, "src/components/sections/ribbon-opening.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -168,6 +169,16 @@ async function assertInstalled(project) {
   if (opening.includes("next/")) {
     throw new Error("L'ouverture éditoriale installée importe next/*.")
   }
+  const ribbon = await readFile(
+    path.join(project, "src/components/sections/ribbon-opening.tsx"),
+    "utf8",
+  )
+  if (!ribbon.includes("21st.dev/@kedhareswer/components/helix-ribbon-hero")) {
+    throw new Error("Le ruban installé n'a pas le lien vers la source.")
+  }
+  if (ribbon.includes("next/")) {
+    throw new Error("Le ruban installé importe next/*.")
+  }
 }
 
 async function main() {
@@ -191,10 +202,11 @@ async function main() {
       const hero = `faustine-gl/atelier-ui/hero${suffix}`
       const mark = `faustine-gl/atelier-ui/status-mark${suffix}`
       const opening = `faustine-gl/atelier-ui/editorial-opening${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}`)
+      const ribbon = `faustine-gl/atelier-ui/ribbon-opening${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -219,6 +231,7 @@ async function main() {
           `http://127.0.0.1:${port}/hero.json`,
           `http://127.0.0.1:${port}/status-mark.json`,
           `http://127.0.0.1:${port}/editorial-opening.json`,
+          `http://127.0.0.1:${port}/ribbon-opening.json`,
           "-c",
           project,
           "--yes",

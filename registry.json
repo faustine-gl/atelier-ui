@@ -172,6 +172,34 @@
           "target": "@components/sections/editorial-opening.tsx"
         }
       ]
+    },
+    {
+      "name": "ribbon-opening",
+      "type": "registry:block",
+      "title": "Ruban d'ouverture",
+      "description": "Nom à côté d'un ruban d'œuvres, sur le fond d'accent du thème. Les œuvres viennent du projet.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kedhareswer/components/helix-ribbon-hero",
+        "licence": "MIT",
+        "auteurSource": "Kedhareswer Naidu"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kedhareswer/components/helix-ribbon-hero — auteur Kedhareswer Naidu, vérifié le 3 décembre 2026. Importer les jetons. Le texte est entier dès le chargement.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/ribbon-opening/ribbon-opening.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/ribbon-opening.tsx"
+        }
+      ]
     }
   ]
 }

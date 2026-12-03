@@ -119,7 +119,7 @@ const artistes: Piece[] = [
   },
   {
     nom: "Ruban d'ouverture",
-    statut: "repéré",
+    statut: "intégré",
     licence: "MIT",
     href: "https://21st.dev/@kedhareswer/components/helix-ribbon-hero",
     usage: "Nom et œuvres côte à côte",
