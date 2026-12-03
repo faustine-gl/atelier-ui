@@ -83,6 +83,34 @@
           "target": "@ui/button.tsx"
         }
       ]
+    },
+    {
+      "name": "hero",
+      "type": "registry:block",
+      "title": "Ouverture de page",
+      "description": "Section d'ouverture pour un site vitrine. Un titre et un panneau d'accent. Le visuel, s'il y en a un, est fourni par le projet.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kedhareswer/components/sneaker-product-hero",
+        "licence": "MIT",
+        "auteurSource": "Kedhareswer Naidu"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kedhareswer/components/sneaker-product-hero — auteur Kedhareswer Naidu, vérifié le 3 décembre 2026. Importer les jetons. Ne pas coller d'image de la page d'origine.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/hero/hero.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/hero.tsx"
+        }
+      ]
     }
   ]
 }

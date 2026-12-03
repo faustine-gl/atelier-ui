@@ -13,9 +13,10 @@ Dans un projet qui a déjà le CLI shadcn (Tailwind v4, `components.json`) :
 ```bash
 npx shadcn@latest add faustine-gl/atelier-ui/tokens
 npx shadcn@latest add faustine-gl/atelier-ui/button
+npx shadcn@latest add faustine-gl/atelier-ui/hero
 ```
 
-La seconde commande installe aussi les jetons et la fonction `cn`, dont le bouton dépend.
+Le bouton et l'ouverture installent aussi les jetons et la fonction `cn`, dont ils dépendent. `hero` est l'ouverture de page pour un site vitrine.
 
 Pour figer une révision (tag, branche ou commit) :
 
