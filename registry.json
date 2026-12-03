@@ -844,6 +844,34 @@
           "target": "@components/sections/exhibition-list.tsx"
         }
       ]
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Bande de repères",
+      "description": "Repères déjà rédigés, lus en ligne ou en grille à filets.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kuratlielia/components/stats-band",
+        "licence": "MIT",
+        "auteurSource": "kuratlielia"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kuratlielia/components/stats-band — auteur kuratlielia, vérifié le 3 décembre 2026. Importer les jetons. Pas de compteur animé, pas de graphique.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/stats-band/stats-band.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/stats-band.tsx"
+        }
+      ]
     }
   ]
 }
