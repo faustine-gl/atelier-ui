@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -118,6 +118,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/cookie-consent.tsx"),
     path.join(project, "src/components/sections/faq-list.tsx"),
     path.join(project, "src/components/sections/index-list.tsx"),
+    path.join(project, "src/components/sections/artwork-viewer.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -423,6 +424,19 @@ async function assertInstalled(project) {
   if (indexList.includes("next/")) {
     throw new Error("La liste d'accueil installée importe next/*.")
   }
+  const viewer = await readFile(
+    path.join(project, "src/components/sections/artwork-viewer.tsx"),
+    "utf8",
+  )
+  if (!viewer.includes("21st.dev/@infiniterraetincelle/components/image-zoom")) {
+    throw new Error("La visionneuse installée n'a pas le lien vers la source.")
+  }
+  if (!viewer.includes("showModal")) {
+    throw new Error("La visionneuse installée n'ouvre pas de fenêtre.")
+  }
+  if (viewer.includes("next/")) {
+    throw new Error("La visionneuse installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -467,10 +481,11 @@ async function main() {
       const cookies = `faustine-gl/atelier-ui/cookie-consent${suffix}`
       const faq = `faustine-gl/atelier-ui/faq-list${suffix}`
       const indexList = `faustine-gl/atelier-ui/index-list${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}`)
+      const viewer = `faustine-gl/atelier-ui/artwork-viewer${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -516,6 +531,7 @@ async function main() {
           `http://127.0.0.1:${port}/cookie-consent.json`,
           `http://127.0.0.1:${port}/faq-list.json`,
           `http://127.0.0.1:${port}/index-list.json`,
+          `http://127.0.0.1:${port}/artwork-viewer.json`,
           "-c",
           project,
           "--yes",

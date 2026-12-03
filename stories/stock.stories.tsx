@@ -21,6 +21,7 @@ import { Testimonials } from "../registry/atelier/sections/testimonials/testimon
 import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 import { IndexList } from "../registry/atelier/sections/index-list/index-list"
+import { ArtworkViewer } from "../registry/atelier/sections/artwork-viewer/artwork-viewer"
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
@@ -443,6 +444,12 @@ function Stock() {
           ]}
         />
         <Legende>Liste d'accueil</Legende>
+        <ArtworkViewer
+          title="Cime après l'averse"
+          caption="Huile, format vertical."
+          media={<Toile motif="cime" />}
+        />
+        <Legende>Visionneuse d'œuvre</Legende>
         <ArtworkGrid
           title="Série au mur"
           variant="reguliere"
