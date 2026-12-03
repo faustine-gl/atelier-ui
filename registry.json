@@ -480,6 +480,202 @@
           "target": "@ui/retro-grid.tsx"
         }
       ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:block",
+      "title": "Grille d'équipe",
+      "description": "Nom, rôle, et un média facultatif. Sans média, les initiales tiennent la place.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@shaban/components/team-2",
+        "licence": "MIT",
+        "auteurSource": "Shaban"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@shaban/components/team-2 — auteur Shaban, vérifié le 3 décembre 2026. Importer les jetons. Les personnes viennent du projet. Pas de photo imposée.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/team-grid/team-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/team-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Témoignages",
+      "description": "Citations avec un nom et un rôle. Bandeau ou pile.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@tommyjepsen/components/testimonials",
+        "licence": "MIT",
+        "auteurSource": "Tommy Jepsen"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@tommyjepsen/components/testimonials — auteur Tommy Jepsen, vérifié le 3 décembre 2026. Importer les jetons. Pas de photo. Les citations viennent du projet.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/testimonials/testimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/testimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "type": "registry:block",
+      "title": "Infolettre",
+      "description": "Un titre, un champ courriel et un bouton. L'inscription reste sur la page.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kevingirelli/components/newsletter",
+        "licence": "MIT",
+        "auteurSource": "Kevin Girelli"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kevingirelli/components/newsletter — auteur Kevin Girelli, vérifié le 3 décembre 2026. Importer les jetons. Aucun envoi réel.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/newsletter/newsletter.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "artwork-grid",
+      "type": "registry:block",
+      "title": "Grille d'œuvres",
+      "description": "Mosaïque d'œuvres. Le titre est visible, et l'œuvre peut s'ouvrir en grand.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@olewandowski1/components/gallery-4",
+        "licence": "MIT-0",
+        "auteurSource": "Oliver"
+      },
+      "docs": "Section réécrite. Source MIT-0 : https://21st.dev/@olewandowski1/components/gallery-4 — auteur Oliver, vérifié le 3 décembre 2026. Importer les jetons. Le titre est visible sans survol.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/artwork-grid/artwork-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/artwork-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cart-summary",
+      "type": "registry:block",
+      "title": "Panier",
+      "description": "Lignes d'un panier : nom, prix déjà rédigé, quantité. Le total vient du projet.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@infiniterraetincelle/components/checkout-cart",
+        "licence": "MIT",
+        "auteurSource": "terra vidhal"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@infiniterraetincelle/components/checkout-cart — auteur terra vidhal, vérifié le 3 décembre 2026. Importer les jetons. Pas de paiement. Le composant ne calcule pas un montant.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/cart-summary/cart-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/cart-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "En-tête",
+      "description": "Barre de liens, page courante, et menu mobile avec un bouton.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@mohitsapat/components/navbar",
+        "licence": "MIT",
+        "auteurSource": "Mohit Sapat"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@mohitsapat/components/navbar — auteur Mohit Sapat, vérifié le 3 décembre 2026. Importer les jetons. Le menu mobile expose aria-expanded.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/site-header/site-header.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact",
+      "description": "Nom et message, avec les états en cours, envoyé et erreur. Aucun envoi.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kevingirelli/components/contact-form",
+        "licence": "MIT",
+        "auteurSource": "kevingirelli"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kevingirelli/components/contact-form — auteur kevingirelli, vérifié le 3 décembre 2026. Importer les jetons. Pas d'adresse affichée. Aucun envoi.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/contact-form/contact-form.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/contact-form.tsx"
+        }
+      ]
     }
   ]
 }
