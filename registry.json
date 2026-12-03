@@ -676,6 +676,34 @@
           "target": "@components/sections/contact-form.tsx"
         }
       ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:block",
+      "title": "Cookies",
+      "description": "Bandeau avec tout refuser, tout accepter et enregistrer le choix au même niveau.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@mohammadshehadeh/components/cookie-consent",
+        "licence": "MIT",
+        "auteurSource": "Mohammad Shehadeh"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@mohammadshehadeh/components/cookie-consent — auteur Mohammad Shehadeh, vérifié le 3 décembre 2026. Importer les jetons. Tout refuser et tout accepter ont le même bouton.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/cookie-consent/cookie-consent.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/cookie-consent.tsx"
+        }
+      ]
     }
   ]
 }
