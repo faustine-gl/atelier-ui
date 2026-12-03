@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button"]
+  const names = ["tokens", "utils", "button", "hero"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -93,6 +93,7 @@ async function assertInstalled(project) {
     path.join(project, "src/styles/atelier/themes/decode.css"),
     path.join(project, "src/styles/atelier/themes/artistes.css"),
     path.join(project, "src/styles/atelier/themes/loyal-e.css"),
+    path.join(project, "src/components/sections/hero.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -114,6 +115,19 @@ async function assertInstalled(project) {
   if (!tokens.includes("--color-surface") || !tokens.includes('[data-theme="neutre"]')) {
     throw new Error("Les jetons installés ne contiennent pas le thème neutre.")
   }
+  const hero = await readFile(
+    path.join(project, "src/components/sections/hero.tsx"),
+    "utf8",
+  )
+  if (!hero.includes("bg-accent")) {
+    throw new Error("L'ouverture installée n'utilise pas le jeton d'accent.")
+  }
+  if (hero.includes("next/")) {
+    throw new Error("L'ouverture installée importe next/*.")
+  }
+  if (!hero.includes("21st.dev/@kedhareswer/components/sneaker-product-hero")) {
+    throw new Error("L'ouverture installée n'a pas le lien vers la source.")
+  }
 }
 
 async function main() {
@@ -133,11 +147,12 @@ async function main() {
   try {
     if (useGithub) {
       const suffix = ref ? `#${ref}` : ""
-      const target = `faustine-gl/atelier-ui/button${suffix}`
-      console.log(`Installation depuis GitHub : ${target}`)
+      const button = `faustine-gl/atelier-ui/button${suffix}`
+      const hero = `faustine-gl/atelier-ui/hero${suffix}`
+      console.log(`Installation depuis GitHub : ${button} et ${hero}`)
       await run(
         shadcnBin,
-        ["add", target, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -159,6 +174,7 @@ async function main() {
         [
           "add",
           `http://127.0.0.1:${port}/button.json`,
+          `http://127.0.0.1:${port}/hero.json`,
           "-c",
           project,
           "--yes",
