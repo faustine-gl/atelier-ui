@@ -16,6 +16,7 @@ import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-sli
 import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
 import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
+import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 
 type Piece = {
   nom: string
@@ -425,6 +426,16 @@ function Stock() {
         <Legende>Rail de produits</Legende>
       </Projet>
 
+      <section className="border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
+        <TeamGrid
+          title="L'atelier"
+          people={[
+            { name: "Léa Martin", role: "Peinture" },
+            { name: "Nora Belkacem", role: "Accueil" },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Grille d'équipe</p>
+      </section>
       <section className="border-t border-border">
         <RetroGrid>
           <div className="flex min-h-64 flex-col justify-end px-atelier-4 py-atelier-6 md:px-atelier-6">
