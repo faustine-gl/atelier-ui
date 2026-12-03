@@ -19,6 +19,7 @@ import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
 import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
 import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
+import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 
 type Piece = {
   nom: string
@@ -388,6 +389,16 @@ function Stock() {
           ]}
         />
         <Legende>Slider en colonnes</Legende>
+        <ArtworkGrid
+          title="Série au mur"
+          variant="reguliere"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Grille d'œuvres</Legende>
       </Projet>
 
       <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">
