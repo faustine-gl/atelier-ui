@@ -20,6 +20,7 @@ import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
 import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
+import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 
 type Piece = {
   nom: string
@@ -437,6 +438,15 @@ function Stock() {
           La pièce retenue est en grand. Les autres restent sur le rail, avec leur nom.
         </ProductRail>
         <Legende>Rail de produits</Legende>
+        <CartSummary
+          title="Le panier"
+          total="Total fictif : deux cent dix euros"
+          lines={[
+            { id: "manteau", name: "Manteau croisé en laine", price: "Prix fictif : cent vingt euros", quantity: 1 },
+            { id: "chemise", name: "Chemise à col officier", price: "Prix fictif : quatre-vingt-dix euros", quantity: 1 },
+          ]}
+        />
+        <Legende>Panier</Legende>
       </Projet>
 
       <section className="border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">

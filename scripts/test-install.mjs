@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -112,6 +112,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/testimonials.tsx"),
     path.join(project, "src/components/sections/newsletter.tsx"),
     path.join(project, "src/components/sections/artwork-grid.tsx"),
+    path.join(project, "src/components/sections/cart-summary.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -345,6 +346,16 @@ async function assertInstalled(project) {
   if (artworks.includes("next/")) {
     throw new Error("La grille d'œuvres installée importe next/*.")
   }
+  const cart = await readFile(
+    path.join(project, "src/components/sections/cart-summary.tsx"),
+    "utf8",
+  )
+  if (!cart.includes("21st.dev/@infiniterraetincelle/components/checkout-cart")) {
+    throw new Error("Le panier installé n'a pas le lien vers la source.")
+  }
+  if (cart.includes("next/")) {
+    throw new Error("Le panier installé importe next/*.")
+  }
 }
 
 async function main() {
@@ -383,10 +394,11 @@ async function main() {
       const quotes = `faustine-gl/atelier-ui/testimonials${suffix}`
       const newsletter = `faustine-gl/atelier-ui/newsletter${suffix}`
       const artworks = `faustine-gl/atelier-ui/artwork-grid${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}`)
+      const cart = `faustine-gl/atelier-ui/cart-summary${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -426,6 +438,7 @@ async function main() {
           `http://127.0.0.1:${port}/testimonials.json`,
           `http://127.0.0.1:${port}/newsletter.json`,
           `http://127.0.0.1:${port}/artwork-grid.json`,
+          `http://127.0.0.1:${port}/cart-summary.json`,
           "-c",
           project,
           "--yes",

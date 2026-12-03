@@ -592,6 +592,34 @@
           "target": "@components/sections/artwork-grid.tsx"
         }
       ]
+    },
+    {
+      "name": "cart-summary",
+      "type": "registry:block",
+      "title": "Panier",
+      "description": "Lignes d'un panier : nom, prix déjà rédigé, quantité. Le total vient du projet.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@infiniterraetincelle/components/checkout-cart",
+        "licence": "MIT",
+        "auteurSource": "terra vidhal"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@infiniterraetincelle/components/checkout-cart — auteur terra vidhal, vérifié le 3 décembre 2026. Importer les jetons. Pas de paiement. Le composant ne calcule pas un montant.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/cart-summary/cart-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/cart-summary.tsx"
+        }
+      ]
     }
   ]
 }
