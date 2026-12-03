@@ -200,6 +200,34 @@
           "target": "@components/sections/ribbon-opening.tsx"
         }
       ]
+    },
+    {
+      "name": "product-rail",
+      "type": "registry:block",
+      "title": "Rail de produits",
+      "description": "Les pièces d'une boutique se parcourent sur un rail. La pièce retenue s'affiche en grand.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@dhxwhy/components/product-rail-gallery",
+        "licence": "MIT",
+        "auteurSource": "DHxWhy"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@dhxwhy/components/product-rail-gallery — auteur DHxWhy, vérifié le 3 décembre 2026. Importer les jetons. Le prix vient du projet. Les flèches du clavier parcourent le rail.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/product-rail/product-rail.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/product-rail.tsx"
+        }
+      ]
     }
   ]
 }
