@@ -112,7 +112,7 @@ const artistes: Piece[] = [
   },
   {
     nom: "Chemise de portfolio",
-    statut: "repéré",
+    statut: "intégré",
     licence: "MIT",
     href: "https://21st.dev/@kedhareswer/components/frosted-folder-lookbook",
     usage: "Ouvrir un portfolio",
