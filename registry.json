@@ -340,6 +340,90 @@
           "target": "@components/sections/tilted-gallery.tsx"
         }
       ]
+    },
+    {
+      "name": "horizontal-gallery",
+      "type": "registry:block",
+      "title": "Galerie horizontale",
+      "description": "Cadres carrés de tailles différentes, à faire défiler.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://codepen.io/sfi0zy/pen/PoGvYyy",
+        "licence": "MIT",
+        "auteurSource": "Ivan Bogachev"
+      },
+      "docs": "Section réécrite. Pen public MIT : https://codepen.io/sfi0zy/pen/PoGvYyy — auteur Ivan Bogachev, vérifié le 3 décembre 2026. Coins carrés. Défilement natif. Pas de Locomotive Scroll.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/horizontal-gallery/horizontal-gallery.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/horizontal-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "depth-slider",
+      "type": "registry:block",
+      "title": "Slider en profondeur",
+      "description": "L'œuvre retenue est devant. Les voisines tournent sur les côtés.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://codepen.io/dev_loop/pen/MWKbJmO",
+        "licence": "MIT",
+        "auteurSource": "Sikriti Dakua"
+      },
+      "docs": "Section réécrite. Pen public MIT : https://codepen.io/dev_loop/pen/MWKbJmO — auteur Sikriti Dakua, vérifié le 3 décembre 2026. Trois places, boutons et flèches. Pas de suivi de la souris.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/depth-slider/depth-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/depth-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "column-slider",
+      "type": "registry:block",
+      "title": "Slider en colonnes",
+      "description": "Trois œuvres côte à côte. On passe au groupe suivant sans verrouiller la page.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://codepen.io/theseventh/pen/LYVqMYb",
+        "licence": "MIT",
+        "auteurSource": "A M"
+      },
+      "docs": "Section réécrite. Pen public MIT : https://codepen.io/theseventh/pen/LYVqMYb — auteur A M, vérifié le 3 décembre 2026. Trois colonnes, boutons et flèches verticales. Pas de GSAP. La page n'est pas verrouillée.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/column-slider/column-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/column-slider.tsx"
+        }
+      ]
     }
   ]
 }

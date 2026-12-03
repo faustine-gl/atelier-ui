@@ -11,6 +11,9 @@ import { FolderLookbook } from "../registry/atelier/sections/folder-lookbook/fol
 import { ProductRail } from "../registry/atelier/sections/product-rail/product-rail"
 import { ImmersiveOpening } from "../registry/atelier/sections/immersive-opening/immersive-opening"
 import { TiltedGallery } from "../registry/atelier/sections/tilted-gallery/tilted-gallery"
+import { HorizontalGallery } from "../registry/atelier/sections/horizontal-gallery/horizontal-gallery"
+import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-slider"
+import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
 
 type Piece = {
   nom: string
@@ -350,6 +353,36 @@ function Stock() {
           Les œuvres défilent. Leurs titres restent en liste.
         </TiltedGallery>
         <Legende>Galerie penchée</Legende>
+
+        <HorizontalGallery
+          title="Cadres de la salle"
+          works={[
+            { title: "Cime après l'averse", format: "portrait", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", format: "paysage", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", format: "grand", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Galerie horizontale</Legende>
+
+        <DepthSlider
+          title="Entrer dans la série"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Slider en profondeur</Legende>
+
+        <ColumnSlider
+          title="Trois toiles à la fois"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Slider en colonnes</Legende>
       </Projet>
 
       <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">
