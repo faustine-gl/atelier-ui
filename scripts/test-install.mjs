@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer", "link-footer", "exhibition-list", "stats-band", "session-calendar"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer", "link-footer", "exhibition-list", "stats-band", "session-calendar", "not-found"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -123,6 +123,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/exhibition-list.tsx"),
     path.join(project, "src/components/sections/stats-band.tsx"),
     path.join(project, "src/components/sections/session-calendar.tsx"),
+    path.join(project, "src/components/sections/not-found.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -493,6 +494,19 @@ async function assertInstalled(project) {
   if (calendar.includes("next/")) {
     throw new Error("Le calendrier installé importe next/*.")
   }
+  const missing = await readFile(
+    path.join(project, "src/components/sections/not-found.tsx"),
+    "utf8",
+  )
+  if (!missing.includes("21st.dev/@mohammadshehadeh/components/not-found-01")) {
+    throw new Error("La page introuvable installée n'a pas le lien vers la source.")
+  }
+  if (!missing.includes("404")) {
+    throw new Error("La page introuvable installée n'affiche pas le code.")
+  }
+  if (missing.includes("next/")) {
+    throw new Error("La page introuvable installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -542,10 +556,11 @@ async function main() {
       const exhibitions = `faustine-gl/atelier-ui/exhibition-list${suffix}`
       const stats = `faustine-gl/atelier-ui/stats-band${suffix}`
       const calendar = `faustine-gl/atelier-ui/session-calendar${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}, ${footer}, ${exhibitions}, ${stats}, ${calendar}`)
+      const missing = `faustine-gl/atelier-ui/not-found${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}, ${footer}, ${exhibitions}, ${stats}, ${calendar}, ${missing}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, footer, exhibitions, stats, calendar, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, footer, exhibitions, stats, calendar, missing, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -596,6 +611,7 @@ async function main() {
           `http://127.0.0.1:${port}/exhibition-list.json`,
           `http://127.0.0.1:${port}/stats-band.json`,
           `http://127.0.0.1:${port}/session-calendar.json`,
+          `http://127.0.0.1:${port}/not-found.json`,
           "-c",
           project,
           "--yes",

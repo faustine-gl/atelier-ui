@@ -900,6 +900,34 @@
           "target": "@components/sections/session-calendar.tsx"
         }
       ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:block",
+      "title": "Page introuvable",
+      "description": "Code, titre, phrase et lien de retour pour une adresse qui n'ouvre rien.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@mohammadshehadeh/components/not-found-01",
+        "licence": "MIT",
+        "auteurSource": "Mohammad Shehadeh"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@mohammadshehadeh/components/not-found-01 — auteur Mohammad Shehadeh, vérifié le 3 décembre 2026. Importer les jetons. Un seul lien de retour.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/not-found/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/not-found.tsx"
+        }
+      ]
     }
   ]
 }
