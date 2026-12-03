@@ -21,6 +21,7 @@ import { Testimonials } from "../registry/atelier/sections/testimonials/testimon
 import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
+import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 
 type Piece = {
   nom: string
@@ -285,6 +286,19 @@ function Stock() {
           <a className="underline underline-offset-4" href="#attente">Pas encore dessinées</a>
         </p>
       </header>
+      <SiteHeader
+        name="Atelier"
+        links={[
+          { label: "Salles", href: "#artistes" },
+          { label: "Séances", href: "#sport" },
+          { label: "Boutique", href: "#boutique" },
+        ]}
+        activeHref="#artistes"
+        action={{ label: "Écrire", href: "#ecrire" }}
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        En-tête
+      </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
         <RibbonOpening
