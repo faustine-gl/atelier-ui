@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "./styles/atelier/tokens.css";
+@import "./styles/atelier/themes/decode.css";
+@import "./styles/atelier/themes/artistes.css";
+@import "./styles/atelier/themes/loyal-e.css";

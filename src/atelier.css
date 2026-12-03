@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "../registry/atelier/tokens/tokens.css";
+@import "../registry/atelier/tokens/themes/decode.css";
+@import "../registry/atelier/tokens/themes/artistes.css";
+@import "../registry/atelier/tokens/themes/loyal-e.css";
+
+/* Le catalogue compilé ne doit pas être rescanné. */
+@source not "../storybook-static";
+
+/* Les fixtures de lint contiennent des motifs interdits, volontairement. */
+@source not "../scripts";
+
+/* Les classes vivent dans le registre et les stories, pas seulement dans src/. */
+@source "../registry";
+@source "../stories";
+
+html,
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+}

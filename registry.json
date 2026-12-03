@@ -1,0 +1,88 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "atelier-ui",
+  "homepage": "https://github.com/faustine-gl/atelier-ui",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Jetons",
+      "description": "Jetons sémantiques, thème neutre, et brouillons de thème pour decode, artistes et loyal-e.",
+      "author": "faustine-gl",
+      "categories": ["jetons", "theme"],
+      "docs": "Après @import \"tailwindcss\" dans la feuille du projet, ajouter @import \"./styles/atelier/tokens.css\"; puis le thème de CE projet seulement. Voir docs/themes.md.",
+      "files": [
+        {
+          "path": "registry/atelier/tokens/tokens.css",
+          "type": "registry:file",
+          "target": "~/src/styles/atelier/tokens.css"
+        },
+        {
+          "path": "registry/atelier/tokens/themes/decode.css",
+          "type": "registry:file",
+          "target": "~/src/styles/atelier/themes/decode.css"
+        },
+        {
+          "path": "registry/atelier/tokens/themes/artistes.css",
+          "type": "registry:file",
+          "target": "~/src/styles/atelier/themes/artistes.css"
+        },
+        {
+          "path": "registry/atelier/tokens/themes/loyal-e.css",
+          "type": "registry:file",
+          "target": "~/src/styles/atelier/themes/loyal-e.css"
+        },
+        {
+          "path": "registry/atelier/tokens/themes/_modele.css",
+          "type": "registry:file",
+          "target": "~/src/styles/atelier/themes/_modele.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utilitaire cn",
+      "description": "Fonction cn, pour fusionner les classes des composants.",
+      "author": "faustine-gl",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/atelier/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Bouton (exemple)",
+      "description": "Primitive d'exemple, pour vérifier le registre et Storybook. Pas un composant retenu pour un projet.",
+      "author": "faustine-gl",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["exemple", "primitive"],
+      "meta": {
+        "exemple": true,
+        "niveau": "primitive"
+      },
+      "docs": "Exemple de pipeline. Le bouton n'a pas de flèche. Importer les jetons dans la feuille Tailwind pour que les couleurs suivent le thème.",
+      "files": [
+        {
+          "path": "registry/atelier/ui/button/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    }
+  ]
+}

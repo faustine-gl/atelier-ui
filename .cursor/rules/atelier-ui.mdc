@@ -1,0 +1,14 @@
+---
+description: Règles d'atelier-ui. Lire AGENTS.md avant de modifier le dépôt.
+alwaysApply: true
+---
+
+Lire `AGENTS.md` avant toute modification. Il fait foi, avec `docs/architecture.md` et le fichier de la story en cours.
+
+- Documentation et textes visibles en français. Vouvoyer Faustine.
+- Terminer chaque compte rendu par « Prochaines étapes » (qui fait quoi, ou « Aucune »).
+- Faustine ne touche pas à git. L'agent commit, ouvre la pull request et la fusionne. Il ne la sollicite que pour un blocage ou une décision (produit, design, argent, licence douteuse).
+- Cadrage dans `docs/` (brief, architecture, épics). Une story se fait en boucle courte : discuter, planifier, exécuter, vérifier, livrer.
+- Pas de composant sans passage par `INVENTAIRE.md` et `docs/integrer-un-composant.md`. Pas de licence inventée. Pas de couleur de marque inventée.
+- Le bouton du dépôt est un exemple de pipeline, pas un composant retenu.
+- `npm run lint:copy` et `npm run lint:style` doivent passer. Détail : `docs/regles-anti-ia.md`.
