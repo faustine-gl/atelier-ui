@@ -5,6 +5,7 @@ import { Button } from "../registry/atelier/ui/button/button"
 import { StatusMark } from "../registry/atelier/ui/status-mark/status-mark"
 import { Hero } from "../registry/atelier/sections/hero/hero"
 import { StatsBand } from "../registry/atelier/sections/stats-band/stats-band"
+import { SessionCalendar } from "../registry/atelier/sections/session-calendar/session-calendar"
 import { EditorialOpening } from "../registry/atelier/sections/editorial-opening/editorial-opening"
 import { RibbonOpening } from "../registry/atelier/sections/ribbon-opening/ribbon-opening"
 import { ImageCorridor } from "../registry/atelier/sections/image-corridor/image-corridor"
@@ -501,6 +502,17 @@ function Stock() {
           ]}
         />
         <Legende>Bande de repères</Legende>
+        <SessionCalendar
+          title="Semaine"
+          markedDay="jeudi"
+          days={["lundi", "jeudi", "samedi"]}
+          sessions={[
+            { id: "fond", day: "lundi", title: "Fond" },
+            { id: "seuil", day: "jeudi", title: "Seuil" },
+            { id: "long", day: "samedi", title: "Sortie longue" },
+          ]}
+        />
+        <Legende>Calendrier de séances</Legende>
       </Projet>
 
       <Projet id="boutique" theme="neutre" titre="Boutique, thème neutre en attendant">
