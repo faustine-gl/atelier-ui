@@ -274,7 +274,7 @@ function Stock() {
         </p>
       </header>
 
-      <Projet id="artistes" theme="artistes" titre="Artistes, mur d'atelier">
+      <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
         <RibbonOpening
           name="Atelier des peintres"
           disposition="cote"
@@ -299,7 +299,7 @@ function Stock() {
             { title: "Voir les peintures", detail: "Juste en dessous", href: "#peintures" },
           ]}
         >
-          Le bandeau prend le vert d'accord. Le titre traverse la page, le texte reste à côté du visuel.
+          Le bandeau prend le rouge du ruban. Le titre traverse la page, le texte reste à côté du visuel.
         </EditorialOpening>
         <Legende>Ouverture éditoriale</Legende>
 

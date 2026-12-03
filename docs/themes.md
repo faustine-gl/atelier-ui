@@ -48,13 +48,13 @@ Un projet n'importe que son thème. Le catalogue Storybook importe tous les thè
 | --- | --- | --- | --- |
 | Neutre | `tokens.css` | `neutre` (et `:root`) | Défaut, blanc et gris |
 | Sport | `themes/sport.css` | `sport` | Cobalt et citron, police Archivo |
-| Artistes | `themes/artistes.css` | `artistes` | Mur d'atelier, Helvetica Neue puis Source Sans 3 |
+| Artistes | `themes/artistes.css` | `artistes` | Papier et rouge, Anton et Inter |
 | Decode | `themes/decode.css` | `decode` | Brouillon vide |
 | Loyal-e | `themes/loyal-e.css` | `loyal-e` | Brouillon vide |
 
 Sport : page `#F5F6FB`, texte nuit `#141A4A`, accent cobalt `#5568EC` avec texte blanc, second plan citron `#E8F26A` avec le texte nuit. Le survol de l'accent est `#3E4CC4`, pour garder le blanc lisible. Contraste AA vérifié le 3 décembre 2026.
 
-Artistes : mur `#ECEEEA`, encre `#1A1C19`, second plan cimaises `#F7F7F5`, accent accord `#24543A` avec texte blanc. La police demandée est Helvetica Neue. Si elle n'est pas installée, Source Sans 3 (libre) prend le relais, puis Arial.
+Artistes : papier `#F4F0EC` et second plan `#ECE8DC`, lus sur la page Elias (Portfolio Hero) le 3 décembre 2026. L'accent est le rouge du Helix Ribbon, échantillonné à `#F0140C`, posé à `#E10600` pour que le blanc reste lisible. Le survol est `#C40F0A`. Les titres sont en Anton, le texte en Inter. La taille des titres passe à 2,75 rem.
 
 Decode et Loyal-e restent vides. On ne devine pas leurs couleurs.
 

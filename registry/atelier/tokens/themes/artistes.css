@@ -1,34 +1,39 @@
 /*
- * Thème Artistes, direction « Mur d'atelier ».
- * Mur #ECEEEA et encre #1A1C19 viennent de la maquette.
- * L'accord #24543A sert d'action. Les cimaises #F7F7F5 servent de second plan.
- * Police : Helvetica Neue si elle est installée, sinon Source Sans 3 (libre),
- * puis Arial.
- * Charger Source Sans 3 avant cette feuille si Helvetica Neue n'est pas
- * installée :
- * https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap
+ * Thème Artistes, repris des templates envoyés.
+ * Papier #F4F0EC : fond de la page Elias (Portfolio Hero), lu le 3 décembre 2026.
+ * Second plan #ECE8DC : papier plus chaud de la même page.
+ * Rouge #E10600 : champ du Helix Ribbon, échantillonné à #F0140C.
+ * Le rouge est un cran plus sombre pour que le blanc reste lisible (contraste 4,97).
+ * Le survol #C40F0A garde le blanc (contraste 6,14).
+ * Encre #141414 sur le papier : contraste 16.
+ * Texte secondaire #5C564F sur le papier : contraste 6,39.
+ * Titres en Anton, texte en Inter. Les deux sont libres (Google Fonts).
+ * Charger avant cette feuille :
+ * https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap
  * Les ombres restent grises.
  */
 
 [data-theme="artistes"] {
-  --color-surface: #eceeea;
-  --color-surface-muted: #f7f7f5;
-  --color-text: #1a1c19;
-  --color-text-muted: #3c403c;
-  --color-border: #c9ccc6;
-  --color-accent: #24543a;
+  --color-surface: #f4f0ec;
+  --color-surface-muted: #ece8dc;
+  --color-text: #141414;
+  --color-text-muted: #5c564f;
+  --color-border: #d4cdc4;
+  --color-accent: #e10600;
   --color-accent-text: #ffffff;
-  --color-accent-hover: #1a3d2c;
-  --color-focus: #1a1c19;
+  --color-accent-hover: #c40f0a;
+  --color-focus: #141414;
 
-  --radius-control: 0.25rem;
+  --radius-control: 0;
 
-  --font-display: "Helvetica Neue", Helvetica, "Source Sans 3", Arial, sans-serif;
-  --font-body: "Helvetica Neue", Helvetica, "Source Sans 3", Arial, sans-serif;
+  --font-size-lg: 2.75rem;
 
-  --shadow-1: 0 1px 2px rgb(26 26 26 / 0.08);
-  --shadow-2: 0 4px 12px rgb(26 26 26 / 0.1);
-  --shadow-3: 0 16px 32px rgb(26 26 26 / 0.14);
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-1: 0 1px 2px rgb(20 20 20 / 0.08);
+  --shadow-2: 0 8px 24px rgb(20 20 20 / 0.12);
+  --shadow-3: 0 18px 40px rgb(20 20 20 / 0.16);
 
   color-scheme: light;
 }

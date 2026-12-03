@@ -133,8 +133,8 @@ async function assertInstalled(project) {
   if (!sport.includes("#5568ec") || !sport.includes("#e8f26a") || !sport.includes("Archivo")) {
     throw new Error("Le thème sport installé n'a pas le cobalt, le citron ou Archivo.")
   }
-  if (!artistes.includes("#eceeea") || !artistes.includes("Helvetica Neue")) {
-    throw new Error("Le thème artistes installé n'a pas le mur ou Helvetica Neue.")
+  if (!artistes.includes("#f4f0ec") || !artistes.includes("#e10600") || !artistes.includes("Anton")) {
+    throw new Error("Le thème artistes installé n'a pas le papier, le rouge ou Anton.")
   }
   const hero = await readFile(
     path.join(project, "src/components/sections/hero.tsx"),
