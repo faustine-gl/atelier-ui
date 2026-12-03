@@ -508,6 +508,34 @@
           "target": "@components/sections/team-grid.tsx"
         }
       ]
+    },
+    {
+      "name": "testimonials",
+      "type": "registry:block",
+      "title": "Témoignages",
+      "description": "Citations avec un nom et un rôle. Bandeau ou pile.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@tommyjepsen/components/testimonials",
+        "licence": "MIT",
+        "auteurSource": "Tommy Jepsen"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@tommyjepsen/components/testimonials — auteur Tommy Jepsen, vérifié le 3 décembre 2026. Importer les jetons. Pas de photo. Les citations viennent du projet.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/testimonials/testimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/testimonials.tsx"
+        }
+      ]
     }
   ]
 }

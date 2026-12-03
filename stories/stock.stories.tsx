@@ -17,6 +17,7 @@ import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-
 import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
 import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
+import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
 
 type Piece = {
   nom: string
@@ -435,6 +436,18 @@ function Stock() {
           ]}
         />
         <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Grille d'équipe</p>
+        <Testimonials
+          title="Ce qu'on en dit"
+          variant="stack"
+          quotes={[
+            {
+              text: "Citation fictive. La salle est claire, les toiles sont à hauteur des yeux.",
+              name: "Inès Vidal",
+              role: "Visiteuse",
+            },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Témoignages</p>
       </section>
       <section className="border-t border-border">
         <RetroGrid>
