@@ -65,6 +65,8 @@ npm run storybook
 npm run build-storybook
 ```
 
+La première page du catalogue s'appelle « Le stock ». Elle montre Sport et Artistes côte à côte, avec les pièces déjà codées et celles qui sont seulement repérées.
+
 Le catalogue n'est pas hébergé. Le build suffit à vérifier qu'il se construit.
 
 ## Vérifier le dépôt
