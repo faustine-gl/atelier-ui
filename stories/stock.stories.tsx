@@ -185,7 +185,7 @@ const artistes: Piece[] = [
 const boutique: Piece[] = [
   {
     nom: "Rail de produits",
-    statut: "repéré",
+    statut: "intégré",
     licence: "MIT",
     href: "https://21st.dev/@dhxwhy/components/product-rail-gallery",
     usage: "Parcourir une boutique",
