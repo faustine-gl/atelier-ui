@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer", "link-footer", "exhibition-list", "stats-band", "session-calendar"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -108,6 +108,21 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/column-slider.tsx"),
     path.join(project, "src/components/sections/ridge-footer.tsx"),
     path.join(project, "src/components/ui/retro-grid.tsx"),
+    path.join(project, "src/components/sections/team-grid.tsx"),
+    path.join(project, "src/components/sections/testimonials.tsx"),
+    path.join(project, "src/components/sections/newsletter.tsx"),
+    path.join(project, "src/components/sections/artwork-grid.tsx"),
+    path.join(project, "src/components/sections/cart-summary.tsx"),
+    path.join(project, "src/components/sections/site-header.tsx"),
+    path.join(project, "src/components/sections/contact-form.tsx"),
+    path.join(project, "src/components/sections/cookie-consent.tsx"),
+    path.join(project, "src/components/sections/faq-list.tsx"),
+    path.join(project, "src/components/sections/index-list.tsx"),
+    path.join(project, "src/components/sections/artwork-viewer.tsx"),
+    path.join(project, "src/components/sections/link-footer.tsx"),
+    path.join(project, "src/components/sections/exhibition-list.tsx"),
+    path.join(project, "src/components/sections/stats-band.tsx"),
+    path.join(project, "src/components/sections/session-calendar.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -301,6 +316,183 @@ async function assertInstalled(project) {
   if (grid.includes("next/")) {
     throw new Error("La grille rétro installée importe next/*.")
   }
+  const team = await readFile(
+    path.join(project, "src/components/sections/team-grid.tsx"),
+    "utf8",
+  )
+  if (!team.includes("21st.dev/@shaban/components/team-2")) {
+    throw new Error("La grille d'équipe installée n'a pas le lien vers la source.")
+  }
+  if (team.includes("next/")) {
+    throw new Error("La grille d'équipe installée importe next/*.")
+  }
+  const quotes = await readFile(
+    path.join(project, "src/components/sections/testimonials.tsx"),
+    "utf8",
+  )
+  if (!quotes.includes("21st.dev/@tommyjepsen/components/testimonials")) {
+    throw new Error("Les témoignages installés n'ont pas le lien vers la source.")
+  }
+  if (quotes.includes("next/")) {
+    throw new Error("Les témoignages installés importent next/*.")
+  }
+  const newsletter = await readFile(
+    path.join(project, "src/components/sections/newsletter.tsx"),
+    "utf8",
+  )
+  if (!newsletter.includes("21st.dev/@kevingirelli/components/newsletter")) {
+    throw new Error("L'infolettre installée n'a pas le lien vers la source.")
+  }
+  if (newsletter.includes("next/")) {
+    throw new Error("L'infolettre installée importe next/*.")
+  }
+  const artworks = await readFile(
+    path.join(project, "src/components/sections/artwork-grid.tsx"),
+    "utf8",
+  )
+  if (!artworks.includes("21st.dev/@olewandowski1/components/gallery-4")) {
+    throw new Error("La grille d'œuvres installée n'a pas le lien vers la source.")
+  }
+  if (artworks.includes("next/")) {
+    throw new Error("La grille d'œuvres installée importe next/*.")
+  }
+  const cart = await readFile(
+    path.join(project, "src/components/sections/cart-summary.tsx"),
+    "utf8",
+  )
+  if (!cart.includes("21st.dev/@infiniterraetincelle/components/checkout-cart")) {
+    throw new Error("Le panier installé n'a pas le lien vers la source.")
+  }
+  if (cart.includes("next/")) {
+    throw new Error("Le panier installé importe next/*.")
+  }
+  const header = await readFile(
+    path.join(project, "src/components/sections/site-header.tsx"),
+    "utf8",
+  )
+  if (!header.includes("21st.dev/@mohitsapat/components/navbar")) {
+    throw new Error("L'en-tête installé n'a pas le lien vers la source.")
+  }
+  if (!header.includes("aria-expanded")) {
+    throw new Error("L'en-tête installé n'expose pas l'état du menu.")
+  }
+  if (header.includes("next/")) {
+    throw new Error("L'en-tête installé importe next/*.")
+  }
+  const contact = await readFile(
+    path.join(project, "src/components/sections/contact-form.tsx"),
+    "utf8",
+  )
+  if (!contact.includes("21st.dev/@kevingirelli/components/contact-form")) {
+    throw new Error("Le contact installé n'a pas le lien vers la source.")
+  }
+  if (contact.includes("next/")) {
+    throw new Error("Le contact installé importe next/*.")
+  }
+  const cookies = await readFile(
+    path.join(project, "src/components/sections/cookie-consent.tsx"),
+    "utf8",
+  )
+  if (!cookies.includes("21st.dev/@mohammadshehadeh/components/cookie-consent")) {
+    throw new Error("Le bandeau cookies installé n'a pas le lien vers la source.")
+  }
+  if (!cookies.includes("Tout refuser") || !cookies.includes("Tout accepter")) {
+    throw new Error("Le bandeau cookies installé n'a pas les deux décisions.")
+  }
+  if (cookies.includes("next/")) {
+    throw new Error("Le bandeau cookies installé importe next/*.")
+  }
+  const faq = await readFile(
+    path.join(project, "src/components/sections/faq-list.tsx"),
+    "utf8",
+  )
+  if (!faq.includes("codepen.io/nodws/pen/MYKGxVO")) {
+    throw new Error("Les questions installées n'ont pas le lien vers la source.")
+  }
+  if (!faq.includes("<details")) {
+    throw new Error("Les questions installées n'utilisent pas details.")
+  }
+  if (faq.includes("next/")) {
+    throw new Error("Les questions installées importent next/*.")
+  }
+  const indexList = await readFile(
+    path.join(project, "src/components/sections/index-list.tsx"),
+    "utf8",
+  )
+  if (!indexList.includes("21st.dev/@kedhareswer/components/index-list-carousel")) {
+    throw new Error("La liste d'accueil installée n'a pas le lien vers la source.")
+  }
+  if (!indexList.includes("radiogroup")) {
+    throw new Error("La liste d'accueil installée ne rend pas les titres comme des choix.")
+  }
+  if (indexList.includes("next/")) {
+    throw new Error("La liste d'accueil installée importe next/*.")
+  }
+  const viewer = await readFile(
+    path.join(project, "src/components/sections/artwork-viewer.tsx"),
+    "utf8",
+  )
+  if (!viewer.includes("21st.dev/@infiniterraetincelle/components/image-zoom")) {
+    throw new Error("La visionneuse installée n'a pas le lien vers la source.")
+  }
+  if (!viewer.includes("showModal")) {
+    throw new Error("La visionneuse installée n'ouvre pas de fenêtre.")
+  }
+  if (viewer.includes("next/")) {
+    throw new Error("La visionneuse installée importe next/*.")
+  }
+  const footer = await readFile(
+    path.join(project, "src/components/sections/link-footer.tsx"),
+    "utf8",
+  )
+  if (!footer.includes("21st.dev/@ln-dev7/components/footer-17")) {
+    throw new Error("Le pied de liens installé n'a pas le lien vers la source.")
+  }
+  if (!footer.includes("<nav")) {
+    throw new Error("Le pied de liens installé ne rend pas les colonnes.")
+  }
+  if (footer.includes("next/")) {
+    throw new Error("Le pied de liens installé importe next/*.")
+  }
+  const exhibitions = await readFile(
+    path.join(project, "src/components/sections/exhibition-list.tsx"),
+    "utf8",
+  )
+  if (!exhibitions.includes("21st.dev/@originui/components/table")) {
+    throw new Error("La liste d'expositions installée n'a pas le lien vers la source.")
+  }
+  if (!exhibitions.includes("<table")) {
+    throw new Error("La liste d'expositions installée n'a pas de tableau.")
+  }
+  if (exhibitions.includes("next/")) {
+    throw new Error("La liste d'expositions installée importe next/*.")
+  }
+  const stats = await readFile(
+    path.join(project, "src/components/sections/stats-band.tsx"),
+    "utf8",
+  )
+  if (!stats.includes("21st.dev/@kuratlielia/components/stats-band")) {
+    throw new Error("La bande de repères installée n'a pas le lien vers la source.")
+  }
+  if (!stats.includes("Aucun repère")) {
+    throw new Error("La bande de repères installée n'a pas l'état vide.")
+  }
+  if (stats.includes("next/")) {
+    throw new Error("La bande de repères installée importe next/*.")
+  }
+  const calendar = await readFile(
+    path.join(project, "src/components/sections/session-calendar.tsx"),
+    "utf8",
+  )
+  if (!calendar.includes("21st.dev/@clevision/components/shadcn-studio-event-calendar-01")) {
+    throw new Error("Le calendrier installé n'a pas le lien vers la source.")
+  }
+  if (!calendar.includes("Aucune séance")) {
+    throw new Error("Le calendrier installé n'a pas l'état vide.")
+  }
+  if (calendar.includes("next/")) {
+    throw new Error("Le calendrier installé importe next/*.")
+  }
 }
 
 async function main() {
@@ -335,10 +527,25 @@ async function main() {
       const columns = `faustine-gl/atelier-ui/column-slider${suffix}`
       const ridge = `faustine-gl/atelier-ui/ridge-footer${suffix}`
       const grid = `faustine-gl/atelier-ui/retro-grid${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}`)
+      const team = `faustine-gl/atelier-ui/team-grid${suffix}`
+      const quotes = `faustine-gl/atelier-ui/testimonials${suffix}`
+      const newsletter = `faustine-gl/atelier-ui/newsletter${suffix}`
+      const artworks = `faustine-gl/atelier-ui/artwork-grid${suffix}`
+      const cart = `faustine-gl/atelier-ui/cart-summary${suffix}`
+      const header = `faustine-gl/atelier-ui/site-header${suffix}`
+      const contact = `faustine-gl/atelier-ui/contact-form${suffix}`
+      const cookies = `faustine-gl/atelier-ui/cookie-consent${suffix}`
+      const faq = `faustine-gl/atelier-ui/faq-list${suffix}`
+      const indexList = `faustine-gl/atelier-ui/index-list${suffix}`
+      const viewer = `faustine-gl/atelier-ui/artwork-viewer${suffix}`
+      const footer = `faustine-gl/atelier-ui/link-footer${suffix}`
+      const exhibitions = `faustine-gl/atelier-ui/exhibition-list${suffix}`
+      const stats = `faustine-gl/atelier-ui/stats-band${suffix}`
+      const calendar = `faustine-gl/atelier-ui/session-calendar${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}, ${footer}, ${exhibitions}, ${stats}, ${calendar}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, footer, exhibitions, stats, calendar, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -374,6 +581,21 @@ async function main() {
           `http://127.0.0.1:${port}/column-slider.json`,
           `http://127.0.0.1:${port}/ridge-footer.json`,
           `http://127.0.0.1:${port}/retro-grid.json`,
+          `http://127.0.0.1:${port}/team-grid.json`,
+          `http://127.0.0.1:${port}/testimonials.json`,
+          `http://127.0.0.1:${port}/newsletter.json`,
+          `http://127.0.0.1:${port}/artwork-grid.json`,
+          `http://127.0.0.1:${port}/cart-summary.json`,
+          `http://127.0.0.1:${port}/site-header.json`,
+          `http://127.0.0.1:${port}/contact-form.json`,
+          `http://127.0.0.1:${port}/cookie-consent.json`,
+          `http://127.0.0.1:${port}/faq-list.json`,
+          `http://127.0.0.1:${port}/index-list.json`,
+          `http://127.0.0.1:${port}/artwork-viewer.json`,
+          `http://127.0.0.1:${port}/link-footer.json`,
+          `http://127.0.0.1:${port}/exhibition-list.json`,
+          `http://127.0.0.1:${port}/stats-band.json`,
+          `http://127.0.0.1:${port}/session-calendar.json`,
           "-c",
           project,
           "--yes",
