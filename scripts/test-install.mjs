@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer", "link-footer"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid", "cart-summary", "site-header", "contact-form", "cookie-consent", "faq-list", "index-list", "artwork-viewer", "link-footer", "exhibition-list"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -120,6 +120,7 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/index-list.tsx"),
     path.join(project, "src/components/sections/artwork-viewer.tsx"),
     path.join(project, "src/components/sections/link-footer.tsx"),
+    path.join(project, "src/components/sections/exhibition-list.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -451,6 +452,19 @@ async function assertInstalled(project) {
   if (footer.includes("next/")) {
     throw new Error("Le pied de liens installé importe next/*.")
   }
+  const exhibitions = await readFile(
+    path.join(project, "src/components/sections/exhibition-list.tsx"),
+    "utf8",
+  )
+  if (!exhibitions.includes("21st.dev/@originui/components/table")) {
+    throw new Error("La liste d'expositions installée n'a pas le lien vers la source.")
+  }
+  if (!exhibitions.includes("<table")) {
+    throw new Error("La liste d'expositions installée n'a pas de tableau.")
+  }
+  if (exhibitions.includes("next/")) {
+    throw new Error("La liste d'expositions installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -497,10 +511,11 @@ async function main() {
       const indexList = `faustine-gl/atelier-ui/index-list${suffix}`
       const viewer = `faustine-gl/atelier-ui/artwork-viewer${suffix}`
       const footer = `faustine-gl/atelier-ui/link-footer${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}, ${footer}`)
+      const exhibitions = `faustine-gl/atelier-ui/exhibition-list${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}, ${cart}, ${header}, ${contact}, ${cookies}, ${faq}, ${indexList}, ${viewer}, ${footer}, ${exhibitions}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, footer, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, cart, header, contact, cookies, faq, indexList, viewer, footer, exhibitions, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -548,6 +563,7 @@ async function main() {
           `http://127.0.0.1:${port}/index-list.json`,
           `http://127.0.0.1:${port}/artwork-viewer.json`,
           `http://127.0.0.1:${port}/link-footer.json`,
+          `http://127.0.0.1:${port}/exhibition-list.json`,
           "-c",
           project,
           "--yes",

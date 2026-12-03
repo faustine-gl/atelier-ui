@@ -23,6 +23,7 @@ import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 import { IndexList } from "../registry/atelier/sections/index-list/index-list"
 import { ArtworkViewer } from "../registry/atelier/sections/artwork-viewer/artwork-viewer"
+import { ExhibitionList } from "../registry/atelier/sections/exhibition-list/exhibition-list"
 import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
@@ -451,6 +452,14 @@ function Stock() {
           media={<Toile motif="cime" />}
         />
         <Legende>Visionneuse d'œuvre</Legende>
+        <ExhibitionList
+          title="Expositions"
+          rows={[
+            { id: "printemps", title: "Salle du jeudi", place: "Rue des peintres", dates: "mars à juin" },
+            { id: "hiver", title: "Papiers", place: "La réserve", dates: "janvier à février" },
+          ]}
+        />
+        <Legende>Liste d'expositions</Legende>
         <ArtworkGrid
           title="Série au mur"
           variant="reguliere"
