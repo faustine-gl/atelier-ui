@@ -71,6 +71,8 @@ Le catalogue public est sur [https://faustine-gl.github.io/atelier-ui/](https://
 
 La vitrine artistes, avec des photos d'emplacement, est ici : [Site vitrine](https://faustine-gl.github.io/atelier-ui/?path=/story/stock-site-vitrine--page).
 
+L'ouverture immersive : [Ouverture immersive](https://faustine-gl.github.io/atelier-ui/?path=/story/sections-ouverture-immersive--galerie). La galerie penchée : [Galerie penchée](https://faustine-gl.github.io/atelier-ui/?path=/story/sections-galerie-penchée--en-mouvement).
+
 ## Vérifier le dépôt
 
 ```bash
