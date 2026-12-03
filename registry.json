@@ -85,6 +85,34 @@
       ]
     },
     {
+      "name": "status-mark",
+      "type": "registry:ui",
+      "title": "Marque de statut",
+      "description": "Texte de statut avec une forme qui change selon l'état. La couleur vient de l'accent du thème.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["primitive"],
+      "meta": {
+        "exemple": false,
+        "niveau": "primitive",
+        "source": "https://21st.dev/@nrmk13/components/morph-orb",
+        "licence": "MIT",
+        "auteurSource": "Nazar"
+      },
+      "docs": "Réécriture MIT : https://21st.dev/@nrmk13/components/morph-orb — auteur Nazar, vérifié le 3 décembre 2026. Le statut doit rester un texte. Importer les jetons.",
+      "files": [
+        {
+          "path": "registry/atelier/ui/status-mark/status-mark.tsx",
+          "type": "registry:ui",
+          "target": "@ui/status-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero",
       "type": "registry:block",
       "title": "Ouverture de page",

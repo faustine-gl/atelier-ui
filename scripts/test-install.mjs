@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -94,6 +94,7 @@ async function assertInstalled(project) {
     path.join(project, "src/styles/atelier/themes/artistes.css"),
     path.join(project, "src/styles/atelier/themes/loyal-e.css"),
     path.join(project, "src/components/sections/hero.tsx"),
+    path.join(project, "src/components/ui/status-mark.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -128,6 +129,19 @@ async function assertInstalled(project) {
   if (!hero.includes("21st.dev/@kedhareswer/components/sneaker-product-hero")) {
     throw new Error("L'ouverture installée n'a pas le lien vers la source.")
   }
+  const mark = await readFile(
+    path.join(project, "src/components/ui/status-mark.tsx"),
+    "utf8",
+  )
+  if (!mark.includes("21st.dev/@nrmk13/components/morph-orb")) {
+    throw new Error("La marque de statut installée n'a pas le lien vers la source.")
+  }
+  if (!mark.includes("role=\"status\"")) {
+    throw new Error("La marque de statut installée n'a pas de rôle status.")
+  }
+  if (mark.includes("next/")) {
+    throw new Error("La marque de statut installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -149,10 +163,11 @@ async function main() {
       const suffix = ref ? `#${ref}` : ""
       const button = `faustine-gl/atelier-ui/button${suffix}`
       const hero = `faustine-gl/atelier-ui/hero${suffix}`
-      console.log(`Installation depuis GitHub : ${button} et ${hero}`)
+      const mark = `faustine-gl/atelier-ui/status-mark${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}`)
       await run(
         shadcnBin,
-        ["add", button, hero, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -175,6 +190,7 @@ async function main() {
           "add",
           `http://127.0.0.1:${port}/button.json`,
           `http://127.0.0.1:${port}/hero.json`,
+          `http://127.0.0.1:${port}/status-mark.json`,
           "-c",
           project,
           "--yes",
