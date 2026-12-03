@@ -704,6 +704,34 @@
           "target": "@components/sections/cookie-consent.tsx"
         }
       ]
+    },
+    {
+      "name": "faq-list",
+      "type": "registry:block",
+      "title": "Questions",
+      "description": "Questions ouvertes une par une, avec les éléments natifs details et summary.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://codepen.io/nodws/pen/MYKGxVO",
+        "licence": "MIT",
+        "auteurSource": "nodws"
+      },
+      "docs": "Section réécrite. Source publique CodePen traitée comme MIT : https://codepen.io/nodws/pen/MYKGxVO — auteur nodws, page du stylo illisible le 3 décembre 2026. Ouverture native, sans copier le CSS.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/faq-list/faq-list.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/faq-list.tsx"
+        }
+      ]
     }
   ]
 }
