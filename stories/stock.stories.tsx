@@ -24,6 +24,7 @@ import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summ
 import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
 import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
 import { CookieConsent } from "../registry/atelier/sections/cookie-consent/cookie-consent"
+import { FaqList } from "../registry/atelier/sections/faq-list/faq-list"
 
 type Piece = {
   nom: string
@@ -316,6 +317,16 @@ function Stock() {
       />
       <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
         Cookies
+      </p>
+      <FaqList
+        title="Questions"
+        items={[
+          { id: "visite", question: "Peut-on venir sans rendez-vous ?", answer: "Oui, les après-midi." },
+          { id: "duree", question: "Combien de temps dure une visite ?", answer: "Le temps de faire le tour des salles." },
+        ]}
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Questions
       </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
