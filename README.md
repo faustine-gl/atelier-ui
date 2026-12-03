@@ -69,6 +69,8 @@ La première page du catalogue s'appelle « Le stock ». Elle montre Sport et Ar
 
 Le catalogue public est sur [https://faustine-gl.github.io/atelier-ui/](https://faustine-gl.github.io/atelier-ui/). La première page est « Le stock ».
 
+La vitrine artistes, avec des photos d'emplacement, est ici : [Site vitrine](https://faustine-gl.github.io/atelier-ui/?path=/story/stock-site-vitrine--page).
+
 ## Vérifier le dépôt
 
 ```bash
