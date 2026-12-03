@@ -424,6 +424,62 @@
           "target": "@components/sections/column-slider.tsx"
         }
       ]
+    },
+    {
+      "name": "ridge-footer",
+      "type": "registry:block",
+      "title": "Pied de crêtes",
+      "description": "Nom, colonnes de liens, et une bande de crêtes qui suit la couleur du thème.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kedhareswer/components/ridgeline-dither-footer",
+        "licence": "MIT",
+        "auteurSource": "Kedhareswer Naidu"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kedhareswer/components/ridgeline-dither-footer — auteur Kedhareswer Naidu, vérifié le 3 décembre 2026. Importer les jetons. Les liens sont lisibles dès le chargement. Pas de brume au pointeur.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/ridge-footer/ridge-footer.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/ridge-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "retro-grid",
+      "type": "registry:ui",
+      "title": "Grille rétro",
+      "description": "Un sol en perspective, derrière un titre ou une ouverture. La couleur vient du thème.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["primitive", "fond"],
+      "meta": {
+        "exemple": false,
+        "niveau": "primitive",
+        "source": "https://21st.dev/@dillionverma/components/retro-grid",
+        "licence": "MIT",
+        "auteurSource": "Dillion Verma"
+      },
+      "docs": "Primitive réécrite. Source MIT, Magic UI : https://21st.dev/@dillionverma/components/retro-grid — auteur Dillion Verma, vérifié le 3 décembre 2026. Poser le texte en enfant. Le mouvement s'arrête si la personne le réduit.",
+      "files": [
+        {
+          "path": "registry/atelier/ui/retro-grid/retro-grid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/retro-grid.tsx"
+        }
+      ]
     }
   ]
 }
