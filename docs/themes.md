@@ -54,7 +54,7 @@ Un projet n'importe que son thème. Le catalogue Storybook importe tous les thè
 
 Sport : page `#F5F6FB`, texte nuit `#141A4A`, accent cobalt `#5568EC` avec texte blanc, second plan citron `#E8F26A` avec le texte nuit. Le survol de l'accent est `#3E4CC4`, pour garder le blanc lisible. Contraste AA vérifié le 3 décembre 2026.
 
-Artistes : papier `#F4F0EC` et second plan `#ECE8DC`, lus sur la page Elias (Portfolio Hero) le 3 décembre 2026. L'accent est le rouge du Helix Ribbon, échantillonné à `#F0140C`, posé à `#E10600` pour que le blanc reste lisible. Le survol est `#C40F0A`. Les titres sont en Anton, le texte en Inter. La taille des titres passe à 2,75 rem.
+Artistes : papier `#F4F0EC` et second plan `#ECE8DC`, lus sur la page Elias (Portfolio Hero) le 3 décembre 2026. L'accent est le rouge du Helix Ribbon, échantillonné à `#F0140C`, posé à `#E10600` pour que le blanc reste lisible. Le survol est `#C40F0A`. Les titres sont en Anton, le texte en Inter. La taille des titres passe à 2,75 rem. Les coins sont à 1,5 rem, comme les cartes arrondies de cette page : photos, boutons et panneaux le reprennent tout seuls.
 
 Decode et Loyal-e restent vides. On ne devine pas leurs couleurs.
 

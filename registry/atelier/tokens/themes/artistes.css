@@ -24,7 +24,8 @@
   --color-accent-hover: #c40f0a;
   --color-focus: #141414;
 
-  --radius-control: 0;
+  /* Coins des cartes sur la page Elias. Photos, boutons et panneaux suivent ce jeton. */
+  --radius-control: 1.5rem;
 
   --font-size-lg: 2.75rem;
 
