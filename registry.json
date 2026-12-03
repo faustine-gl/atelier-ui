@@ -648,6 +648,34 @@
           "target": "@components/sections/site-header.tsx"
         }
       ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact",
+      "description": "Nom et message, avec les états en cours, envoyé et erreur. Aucun envoi.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kevingirelli/components/contact-form",
+        "licence": "MIT",
+        "auteurSource": "kevingirelli"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kevingirelli/components/contact-form — auteur kevingirelli, vérifié le 3 décembre 2026. Importer les jetons. Pas d'adresse affichée. Aucun envoi.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/contact-form/contact-form.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/contact-form.tsx"
+        }
+      ]
     }
   ]
 }
