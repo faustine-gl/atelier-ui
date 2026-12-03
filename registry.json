@@ -760,6 +760,34 @@
           "target": "@components/sections/index-list.tsx"
         }
       ]
+    },
+    {
+      "name": "artwork-viewer",
+      "type": "registry:block",
+      "title": "Visionneuse d'œuvre",
+      "description": "Œuvre, légende, et agrandissement dans une fenêtre. Échap referme.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@infiniterraetincelle/components/image-zoom",
+        "licence": "MIT",
+        "auteurSource": "terra vidhal"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@infiniterraetincelle/components/image-zoom — auteur terra vidhal, vérifié le 3 décembre 2026. Importer les jetons. Fenêtre native, Échap, retour du focus.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/artwork-viewer/artwork-viewer.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/artwork-viewer.tsx"
+        }
+      ]
     }
   ]
 }
