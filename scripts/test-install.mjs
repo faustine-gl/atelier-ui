@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -103,6 +103,9 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/image-corridor.tsx"),
     path.join(project, "src/components/sections/immersive-opening.tsx"),
     path.join(project, "src/components/sections/tilted-gallery.tsx"),
+    path.join(project, "src/components/sections/horizontal-gallery.tsx"),
+    path.join(project, "src/components/sections/depth-slider.tsx"),
+    path.join(project, "src/components/sections/column-slider.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -246,6 +249,33 @@ async function assertInstalled(project) {
   if (tilted.includes("next/")) {
     throw new Error("La galerie penchée installée importe next/*.")
   }
+  const horizontal = await readFile(
+    path.join(project, "src/components/sections/horizontal-gallery.tsx"),
+    "utf8",
+  )
+  if (!horizontal.includes("codepen.io/sfi0zy/pen/PoGvYyy")) {
+    throw new Error("La galerie horizontale installée n'a pas le lien vers la source.")
+  }
+  if (!horizontal.includes("rounded-none")) {
+    throw new Error("La galerie horizontale installée n'a pas les coins carrés.")
+  }
+  const depth = await readFile(
+    path.join(project, "src/components/sections/depth-slider.tsx"),
+    "utf8",
+  )
+  if (!depth.includes("codepen.io/dev_loop/pen/MWKbJmO")) {
+    throw new Error("Le slider en profondeur installé n'a pas le lien vers la source.")
+  }
+  const columns = await readFile(
+    path.join(project, "src/components/sections/column-slider.tsx"),
+    "utf8",
+  )
+  if (!columns.includes("codepen.io/theseventh/pen/LYVqMYb")) {
+    throw new Error("Le slider en colonnes installé n'a pas le lien vers la source.")
+  }
+  if (columns.includes("next/")) {
+    throw new Error("Le slider en colonnes installé importe next/*.")
+  }
 }
 
 async function main() {
@@ -275,10 +305,13 @@ async function main() {
       const corridor = `faustine-gl/atelier-ui/image-corridor${suffix}`
       const immersive = `faustine-gl/atelier-ui/immersive-opening${suffix}`
       const tilted = `faustine-gl/atelier-ui/tilted-gallery${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}`)
+      const horizontal = `faustine-gl/atelier-ui/horizontal-gallery${suffix}`
+      const depth = `faustine-gl/atelier-ui/depth-slider${suffix}`
+      const columns = `faustine-gl/atelier-ui/column-slider${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -309,6 +342,9 @@ async function main() {
           `http://127.0.0.1:${port}/image-corridor.json`,
           `http://127.0.0.1:${port}/immersive-opening.json`,
           `http://127.0.0.1:${port}/tilted-gallery.json`,
+          `http://127.0.0.1:${port}/horizontal-gallery.json`,
+          `http://127.0.0.1:${port}/depth-slider.json`,
+          `http://127.0.0.1:${port}/column-slider.json`,
           "-c",
           project,
           "--yes",
