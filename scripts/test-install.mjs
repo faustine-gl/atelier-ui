@@ -58,7 +58,7 @@ function startServer(files) {
 
 async function loadBuiltItems() {
   const dir = path.join(root, "public", "r")
-  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid"]
+  const names = ["tokens", "utils", "button", "hero", "status-mark", "editorial-opening", "ribbon-opening", "product-rail", "folder-lookbook", "image-corridor", "immersive-opening", "tilted-gallery", "horizontal-gallery", "depth-slider", "column-slider", "ridge-footer", "retro-grid", "team-grid", "testimonials", "newsletter", "artwork-grid"]
   const raw = new Map()
   for (const name of names) {
     const file = path.join(dir, `${name}.json`)
@@ -108,6 +108,10 @@ async function assertInstalled(project) {
     path.join(project, "src/components/sections/column-slider.tsx"),
     path.join(project, "src/components/sections/ridge-footer.tsx"),
     path.join(project, "src/components/ui/retro-grid.tsx"),
+    path.join(project, "src/components/sections/team-grid.tsx"),
+    path.join(project, "src/components/sections/testimonials.tsx"),
+    path.join(project, "src/components/sections/newsletter.tsx"),
+    path.join(project, "src/components/sections/artwork-grid.tsx"),
   ]
   for (const file of expected) {
     await access(file)
@@ -301,6 +305,46 @@ async function assertInstalled(project) {
   if (grid.includes("next/")) {
     throw new Error("La grille rétro installée importe next/*.")
   }
+  const team = await readFile(
+    path.join(project, "src/components/sections/team-grid.tsx"),
+    "utf8",
+  )
+  if (!team.includes("21st.dev/@shaban/components/team-2")) {
+    throw new Error("La grille d'équipe installée n'a pas le lien vers la source.")
+  }
+  if (team.includes("next/")) {
+    throw new Error("La grille d'équipe installée importe next/*.")
+  }
+  const quotes = await readFile(
+    path.join(project, "src/components/sections/testimonials.tsx"),
+    "utf8",
+  )
+  if (!quotes.includes("21st.dev/@tommyjepsen/components/testimonials")) {
+    throw new Error("Les témoignages installés n'ont pas le lien vers la source.")
+  }
+  if (quotes.includes("next/")) {
+    throw new Error("Les témoignages installés importent next/*.")
+  }
+  const newsletter = await readFile(
+    path.join(project, "src/components/sections/newsletter.tsx"),
+    "utf8",
+  )
+  if (!newsletter.includes("21st.dev/@kevingirelli/components/newsletter")) {
+    throw new Error("L'infolettre installée n'a pas le lien vers la source.")
+  }
+  if (newsletter.includes("next/")) {
+    throw new Error("L'infolettre installée importe next/*.")
+  }
+  const artworks = await readFile(
+    path.join(project, "src/components/sections/artwork-grid.tsx"),
+    "utf8",
+  )
+  if (!artworks.includes("21st.dev/@olewandowski1/components/gallery-4")) {
+    throw new Error("La grille d'œuvres installée n'a pas le lien vers la source.")
+  }
+  if (artworks.includes("next/")) {
+    throw new Error("La grille d'œuvres installée importe next/*.")
+  }
 }
 
 async function main() {
@@ -335,10 +379,14 @@ async function main() {
       const columns = `faustine-gl/atelier-ui/column-slider${suffix}`
       const ridge = `faustine-gl/atelier-ui/ridge-footer${suffix}`
       const grid = `faustine-gl/atelier-ui/retro-grid${suffix}`
-      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}`)
+      const team = `faustine-gl/atelier-ui/team-grid${suffix}`
+      const quotes = `faustine-gl/atelier-ui/testimonials${suffix}`
+      const newsletter = `faustine-gl/atelier-ui/newsletter${suffix}`
+      const artworks = `faustine-gl/atelier-ui/artwork-grid${suffix}`
+      console.log(`Installation depuis GitHub : ${button}, ${hero}, ${mark}, ${opening}, ${ribbon}, ${rail}, ${folder}, ${corridor}, ${immersive}, ${tilted}, ${horizontal}, ${depth}, ${columns}, ${ridge}, ${grid}, ${team}, ${quotes}, ${newsletter}, ${artworks}`)
       await run(
         shadcnBin,
-        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, "-c", project, "--yes", "--overwrite"],
+        ["add", button, hero, mark, opening, ribbon, rail, folder, corridor, immersive, tilted, horizontal, depth, columns, ridge, grid, team, quotes, newsletter, artworks, "-c", project, "--yes", "--overwrite"],
         root,
       )
     } else {
@@ -374,6 +422,10 @@ async function main() {
           `http://127.0.0.1:${port}/column-slider.json`,
           `http://127.0.0.1:${port}/ridge-footer.json`,
           `http://127.0.0.1:${port}/retro-grid.json`,
+          `http://127.0.0.1:${port}/team-grid.json`,
+          `http://127.0.0.1:${port}/testimonials.json`,
+          `http://127.0.0.1:${port}/newsletter.json`,
+          `http://127.0.0.1:${port}/artwork-grid.json`,
           "-c",
           project,
           "--yes",

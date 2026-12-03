@@ -16,6 +16,10 @@ import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-sli
 import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
 import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
+import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
+import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
+import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
+import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
 
 type Piece = {
   nom: string
@@ -385,6 +389,16 @@ function Stock() {
           ]}
         />
         <Legende>Slider en colonnes</Legende>
+        <ArtworkGrid
+          title="Série au mur"
+          variant="reguliere"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Grille d'œuvres</Legende>
       </Projet>
 
       <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">
@@ -425,6 +439,30 @@ function Stock() {
         <Legende>Rail de produits</Legende>
       </Projet>
 
+      <section className="border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
+        <TeamGrid
+          title="L'atelier"
+          people={[
+            { name: "Léa Martin", role: "Peinture" },
+            { name: "Nora Belkacem", role: "Accueil" },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Grille d'équipe</p>
+        <Testimonials
+          title="Ce qu'on en dit"
+          variant="stack"
+          quotes={[
+            {
+              text: "Citation fictive. La salle est claire, les toiles sont à hauteur des yeux.",
+              name: "Inès Vidal",
+              role: "Visiteuse",
+            },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Témoignages</p>
+        <Newsletter title="Les nouvelles de l'atelier" description="Une adresse, rien ne part de cette page." />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Infolettre</p>
+      </section>
       <section className="border-t border-border">
         <RetroGrid>
           <div className="flex min-h-64 flex-col justify-end px-atelier-4 py-atelier-6 md:px-atelier-6">
