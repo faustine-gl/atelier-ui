@@ -15,6 +15,7 @@ import { HorizontalGallery } from "../registry/atelier/sections/horizontal-galle
 import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-slider"
 import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
 import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
+import { LinkFooter } from "../registry/atelier/sections/link-footer/link-footer"
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
 import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
@@ -573,6 +574,25 @@ function Stock() {
         />
         <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
           Pied de crêtes
+        </p>
+        <LinkFooter
+          name="Atelier du jeudi"
+          columns={[
+            {
+              title: "Salles",
+              links: [
+                { label: "Peintures", href: "#peintures" },
+                { label: "Papiers", href: "#papiers" },
+              ],
+            },
+            {
+              title: "Visite",
+              links: [{ label: "Le jeudi", href: "#jeudi" }],
+            },
+          ]}
+        />
+        <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+          Pied de liens
         </p>
       </section>
       <section id="attente" className="scroll-mt-0 border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
