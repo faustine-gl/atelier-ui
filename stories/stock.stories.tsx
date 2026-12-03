@@ -18,6 +18,7 @@ import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-foo
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
 import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
 import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
+import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
 
 type Piece = {
   nom: string
@@ -448,6 +449,8 @@ function Stock() {
           ]}
         />
         <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Témoignages</p>
+        <Newsletter title="Les nouvelles de l'atelier" description="Une adresse, rien ne part de cette page." />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Infolettre</p>
       </section>
       <section className="border-t border-border">
         <RetroGrid>
