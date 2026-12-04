@@ -6,6 +6,7 @@ import { StatusMark } from "../registry/atelier/ui/status-mark/status-mark"
 import { Hero } from "../registry/atelier/sections/hero/hero"
 import { StatsBand } from "../registry/atelier/sections/stats-band/stats-band"
 import { SessionCalendar } from "../registry/atelier/sections/session-calendar/session-calendar"
+import { SessionChart } from "../registry/atelier/sections/session-chart/session-chart"
 import { EditorialOpening } from "../registry/atelier/sections/editorial-opening/editorial-opening"
 import { RibbonOpening } from "../registry/atelier/sections/ribbon-opening/ribbon-opening"
 import { ImageCorridor } from "../registry/atelier/sections/image-corridor/image-corridor"
@@ -523,6 +524,17 @@ function Stock() {
           ]}
         />
         <Legende>Calendrier de séances</Legende>
+        <SessionChart
+          title="Allure de la semaine"
+          description="Valeurs fictives, reprises dans le tableau."
+          unit="min"
+          points={[
+            { label: "lundi", value: 42 },
+            { label: "jeudi", value: 36 },
+            { label: "samedi", value: 55 },
+          ]}
+        />
+        <Legende>Courbe de séances</Legende>
       </Projet>
 
       <Projet id="boutique" theme="neutre" titre="Boutique, thème neutre en attendant">
