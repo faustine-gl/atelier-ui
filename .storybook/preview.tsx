@@ -25,7 +25,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Stock", ["Le stock", "Site vitrine", "Page sport"], "Jetons", "Primitives", "Sections", "Exemples"],
+        order: ["Stock", ["Le stock", "Site vitrine"], "Jetons", "Primitives", "Sections", "Exemples"],
       },
     },
   },
