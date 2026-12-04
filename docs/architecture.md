@@ -61,11 +61,51 @@ docs/            cadrage, thèmes, intégration, fiches, stories
 scripts/         lint:copy, lint:style, essai d'installation
 ```
 
-`blocks/` et `sections/` ne contiennent qu'un mode d'emploi. Aucun composant n'y est encore choisi.
+Les primitives sont dans `ui/`. Les sections intégrées sont dans `sections/`. `blocks/` ne contient que son mode d'emploi.
 
 ## Jetons
 
-Détail dans `docs/themes.md`. Le thème neutre vit dans `tokens.css`. Les brouillons Decode, Artistes et Loyal-e sont des sélecteurs vides. Storybook change `data-theme` depuis la barre d'outils.
+Détail dans `docs/themes.md`. Le thème neutre vit dans `tokens.css`. Sport a le cobalt et le citron. Artistes a un essai papier et rouge. Decode et Loyal-e sont des sélecteurs vides : on n'invente pas leurs couleurs. Storybook change `data-theme` depuis la barre d'outils.
+
+## Variété
+
+Décision du 4 décembre 2026. La bibliothèque sert tous les projets. Un site n'est pas la copie d'un autre. Trois leviers, et rien d'autre :
+
+1. **Un thème par projet.** Il redéfinit les jetons : couleurs, typos, espacements, rayons, mouvement. Le composant ne contient pas la marque. Changer de thème change le rendu sans réécrire la pièce.
+2. **Plusieurs variantes par composant.** Mise en page, style, animation. Chaque variante a une story. Une variante qui bloque la page, cache le texte ou copie une démo ne rentre pas.
+3. **Une fiche mix par site.** Elle se décide pendant le cadrage et les maquettes, avant le code de la page. Elle dit quels blocs, quelles variantes, quelle ambiance. Deux sites peuvent partager un composant et différer par le mix.
+
+Le code d'une page de site attend la maquette validée. Le code d'un thème ou d'une variante attend la fiche mix qui le demande.
+
+### Format de la fiche mix
+
+Un fichier `docs/mixes/<projet>.md`.
+
+```markdown
+# Mix — <projet>
+
+Décidé le <date>, avec la maquette <lien ou nom>.
+
+## Ambiance
+
+Une phrase. Ce que la page doit faire sentir.
+
+## Thème
+
+Fichier de jetons. Ce qui change : couleurs, typos, espacements, rayons, mouvement.
+
+## Blocs
+
+| Ordre | Bloc | Variante | Rôle dans la page |
+| --- | --- | --- | --- |
+| 1 | | | |
+
+## Laissé de côté
+
+Ce qui existe dans la bibliothèque et ne figure pas dans ce site.
+```
+
+Les inspirations qui pourraient devenir un bloc ou une variante sont dans `docs/inspirations.md`. On ne les code pas depuis cette liste.
 
 `@source not "../storybook-static"` est dans `src/atelier.css`, pour que le catalogue compilé ne soit pas rescanné par Tailwind.
 
@@ -85,4 +125,4 @@ npx shadcn@latest add faustine-gl/atelier-ui/button
 
 `.github/workflows/ci.yml` lance les types, les deux lints, la validation du registre, le build Storybook et l'essai d'installation. Un échec bloque la fusion.
 
-Le catalogue n'est pas publié. Le build prouve qu'il se construit.
+Le catalogue public est https://faustine-gl.github.io/atelier-ui/. Le build prouve qu'il se construit.

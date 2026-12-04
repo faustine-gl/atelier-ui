@@ -21,3 +21,15 @@ Le brief de lancement citait dix composants (Button, Link, Field, Tag, Header, F
 Quand un premier composant de projet est intégré, ou quand Faustine le demande : tag, et commande d'installation avec `#<tag>`. Les dépendances internes du tag sont épinglées sur le même tag.
 
 Le catalogue est en ligne. Le registre statique du plan B n'est pas branché. Voir `docs/architecture.md`.
+
+## Lot 3. Thèmes et variantes
+
+Statut : pas commencé. Il attend la fin du lot 2.
+
+But : rendre la boîte à outils capable de rendus stylés et différents d'un site à l'autre.
+
+- Un thème par projet, quand la marque est connue : couleurs, typos, espacements, rayons, mouvement.
+- Des variantes par composant : mise en page, style, animation. Une story par variante.
+- Une fiche mix par site, écrite au cadrage avec les maquettes, avant le code de la page. Format : `docs/architecture.md`.
+
+Decode et Loyal-e n'ont pas de couleurs à poser. On ne les invente pas. Aucune page de site ne se code dans ce lot tant que sa maquette n'est pas validée.
