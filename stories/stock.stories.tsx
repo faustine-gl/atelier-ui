@@ -293,6 +293,9 @@ function Stock() {
         <p className="mt-atelier-4 flex flex-wrap gap-x-atelier-4 gap-y-atelier-2">
           <a className="underline underline-offset-4" href="#artistes">Artistes</a>
           <a className="underline underline-offset-4" href="#sport">Sport</a>
+          <a className="underline underline-offset-4" href="?path=/story/stock-page-sport--page" target="_parent">
+            Page Sport assemblée
+          </a>
           <a className="underline underline-offset-4" href="#boutique">Boutique</a>
           <a className="underline underline-offset-4" href="#attente">Pas encore dessinées</a>
         </p>
