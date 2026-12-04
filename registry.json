@@ -928,6 +928,34 @@
           "target": "@components/sections/not-found.tsx"
         }
       ]
+    },
+    {
+      "name": "session-chart",
+      "type": "registry:block",
+      "title": "Courbe de séances",
+      "description": "Suite de valeurs en polyline, et le même contenu dans un tableau.",
+      "author": "faustine-gl",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "faustine-gl/atelier-ui/tokens",
+        "faustine-gl/atelier-ui/utils"
+      ],
+      "categories": ["section"],
+      "meta": {
+        "exemple": false,
+        "niveau": "section",
+        "source": "https://21st.dev/@kuratlielia/components/line-chart",
+        "licence": "MIT",
+        "auteurSource": "kuratlielia"
+      },
+      "docs": "Section réécrite. Source MIT : https://21st.dev/@kuratlielia/components/line-chart — auteur kuratlielia, vérifié le 3 décembre 2026. Importer les jetons. Pas de librairie de graphiques. Le tableau reprend les mêmes points.",
+      "files": [
+        {
+          "path": "registry/atelier/sections/session-chart/session-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/sections/session-chart.tsx"
+        }
+      ]
     }
   ]
 }
