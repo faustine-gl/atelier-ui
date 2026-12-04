@@ -4,6 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "../registry/atelier/ui/button/button"
 import { StatusMark } from "../registry/atelier/ui/status-mark/status-mark"
 import { Hero } from "../registry/atelier/sections/hero/hero"
+import { StatsBand } from "../registry/atelier/sections/stats-band/stats-band"
+import { SessionCalendar } from "../registry/atelier/sections/session-calendar/session-calendar"
 import { EditorialOpening } from "../registry/atelier/sections/editorial-opening/editorial-opening"
 import { RibbonOpening } from "../registry/atelier/sections/ribbon-opening/ribbon-opening"
 import { ImageCorridor } from "../registry/atelier/sections/image-corridor/image-corridor"
@@ -15,7 +17,21 @@ import { HorizontalGallery } from "../registry/atelier/sections/horizontal-galle
 import { DepthSlider } from "../registry/atelier/sections/depth-slider/depth-slider"
 import { ColumnSlider } from "../registry/atelier/sections/column-slider/column-slider"
 import { RidgeFooter } from "../registry/atelier/sections/ridge-footer/ridge-footer"
+import { LinkFooter } from "../registry/atelier/sections/link-footer/link-footer"
 import { RetroGrid } from "../registry/atelier/ui/retro-grid/retro-grid"
+import { TeamGrid } from "../registry/atelier/sections/team-grid/team-grid"
+import { Testimonials } from "../registry/atelier/sections/testimonials/testimonials"
+import { Newsletter } from "../registry/atelier/sections/newsletter/newsletter"
+import { ArtworkGrid } from "../registry/atelier/sections/artwork-grid/artwork-grid"
+import { IndexList } from "../registry/atelier/sections/index-list/index-list"
+import { ArtworkViewer } from "../registry/atelier/sections/artwork-viewer/artwork-viewer"
+import { ExhibitionList } from "../registry/atelier/sections/exhibition-list/exhibition-list"
+import { CartSummary } from "../registry/atelier/sections/cart-summary/cart-summary"
+import { SiteHeader } from "../registry/atelier/sections/site-header/site-header"
+import { ContactForm } from "../registry/atelier/sections/contact-form/contact-form"
+import { CookieConsent } from "../registry/atelier/sections/cookie-consent/cookie-consent"
+import { FaqList } from "../registry/atelier/sections/faq-list/faq-list"
+import { NotFound } from "../registry/atelier/sections/not-found/not-found"
 
 type Piece = {
   nom: string
@@ -280,6 +296,54 @@ function Stock() {
           <a className="underline underline-offset-4" href="#attente">Pas encore dessinées</a>
         </p>
       </header>
+      <SiteHeader
+        name="Atelier"
+        links={[
+          { label: "Salles", href: "#artistes" },
+          { label: "Séances", href: "#sport" },
+          { label: "Boutique", href: "#boutique" },
+        ]}
+        activeHref="#artistes"
+        action={{ label: "Écrire", href: "#ecrire" }}
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        En-tête
+      </p>
+      <ContactForm title="Écrire à l'atelier" />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Contact
+      </p>
+      <CookieConsent
+        title="Cookies"
+        description="Le bandeau reste ouvert tant qu'aucun choix n'est enregistré."
+        categories={[
+          { id: "necessaires", name: "Nécessaires", description: "Session.", required: true },
+          { id: "mesure", name: "Mesure", description: "Visites." },
+        ]}
+        storageKey="atelier-stock-cookies"
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Cookies
+      </p>
+      <FaqList
+        title="Questions"
+        items={[
+          { id: "visite", question: "Peut-on venir sans rendez-vous ?", answer: "Oui, les après-midi." },
+          { id: "duree", question: "Combien de temps dure une visite ?", answer: "Le temps de faire le tour des salles." },
+        ]}
+      />
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Questions
+      </p>
+      <NotFound
+        title="Cette adresse n'ouvre rien"
+        action={<a href="#artistes">Revenir aux salles</a>}
+      >
+        La page demandée n'est pas dans l'atelier.
+      </NotFound>
+      <p className="border-b border-border px-atelier-4 py-atelier-2 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+        Page introuvable
+      </p>
 
       <Projet id="artistes" theme="artistes" titre="Artistes, papier et rouge">
         <RibbonOpening
@@ -385,6 +449,39 @@ function Stock() {
           ]}
         />
         <Legende>Slider en colonnes</Legende>
+        <IndexList
+          title="Œuvres de la salle"
+          works={[
+            { title: "Cime après l'averse", detail: "Huile", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", detail: "Huile", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", detail: "Huile", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Liste d'accueil</Legende>
+        <ArtworkViewer
+          title="Cime après l'averse"
+          caption="Huile, format vertical."
+          media={<Toile motif="cime" />}
+        />
+        <Legende>Visionneuse d'œuvre</Legende>
+        <ExhibitionList
+          title="Expositions"
+          rows={[
+            { id: "printemps", title: "Salle du jeudi", place: "Rue des peintres", dates: "mars à juin" },
+            { id: "hiver", title: "Papiers", place: "La réserve", dates: "janvier à février" },
+          ]}
+        />
+        <Legende>Liste d'expositions</Legende>
+        <ArtworkGrid
+          title="Série au mur"
+          variant="reguliere"
+          works={[
+            { title: "Cime après l'averse", media: <Toile motif="cime" /> },
+            { title: "Table près de la fenêtre", media: <Toile motif="table" /> },
+            { title: "Portrait de dos", media: <Toile motif="dos" /> },
+          ]}
+        />
+        <Legende>Grille d'œuvres</Legende>
       </Projet>
 
       <Projet id="sport" theme="sport" titre="Sport, cobalt et citron">
@@ -407,6 +504,25 @@ function Stock() {
           <StatusMark status="idle" label="En attente de la séance suivante" />
         </div>
         <Legende>Ouverture de page, bouton, marque de statut</Legende>
+        <StatsBand
+          title="Repères de la séance"
+          marks={[
+            { id: "tours", label: "Tours", value: "Quatre", note: "Chiffre fictif" },
+            { id: "duree", label: "Durée", value: "Quarante-deux minutes", note: "Durée fictive" },
+          ]}
+        />
+        <Legende>Bande de repères</Legende>
+        <SessionCalendar
+          title="Semaine"
+          markedDay="jeudi"
+          days={["lundi", "jeudi", "samedi"]}
+          sessions={[
+            { id: "fond", day: "lundi", title: "Fond" },
+            { id: "seuil", day: "jeudi", title: "Seuil" },
+            { id: "long", day: "samedi", title: "Sortie longue" },
+          ]}
+        />
+        <Legende>Calendrier de séances</Legende>
       </Projet>
 
       <Projet id="boutique" theme="neutre" titre="Boutique, thème neutre en attendant">
@@ -423,8 +539,41 @@ function Stock() {
           La pièce retenue est en grand. Les autres restent sur le rail, avec leur nom.
         </ProductRail>
         <Legende>Rail de produits</Legende>
+        <CartSummary
+          title="Le panier"
+          total="Total fictif : deux cent dix euros"
+          lines={[
+            { id: "manteau", name: "Manteau croisé en laine", price: "Prix fictif : cent vingt euros", quantity: 1 },
+            { id: "chemise", name: "Chemise à col officier", price: "Prix fictif : quatre-vingt-dix euros", quantity: 1 },
+          ]}
+        />
+        <Legende>Panier</Legende>
       </Projet>
 
+      <section className="border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
+        <TeamGrid
+          title="L'atelier"
+          people={[
+            { name: "Léa Martin", role: "Peinture" },
+            { name: "Nora Belkacem", role: "Accueil" },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Grille d'équipe</p>
+        <Testimonials
+          title="Ce qu'on en dit"
+          variant="stack"
+          quotes={[
+            {
+              text: "Citation fictive. La salle est claire, les toiles sont à hauteur des yeux.",
+              name: "Inès Vidal",
+              role: "Visiteuse",
+            },
+          ]}
+        />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Témoignages</p>
+        <Newsletter title="Les nouvelles de l'atelier" description="Une adresse, rien ne part de cette page." />
+        <p className="mt-atelier-3 font-body text-atelier-sm text-text-muted">Infolettre</p>
+      </section>
       <section className="border-t border-border">
         <RetroGrid>
           <div className="flex min-h-64 flex-col justify-end px-atelier-4 py-atelier-6 md:px-atelier-6">
@@ -465,6 +614,25 @@ function Stock() {
         />
         <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
           Pied de crêtes
+        </p>
+        <LinkFooter
+          name="Atelier du jeudi"
+          columns={[
+            {
+              title: "Salles",
+              links: [
+                { label: "Peintures", href: "#peintures" },
+                { label: "Papiers", href: "#papiers" },
+              ],
+            },
+            {
+              title: "Visite",
+              links: [{ label: "Le jeudi", href: "#jeudi" }],
+            },
+          ]}
+        />
+        <p className="border-t border-border bg-surface px-atelier-4 py-atelier-3 font-body text-atelier-sm text-text-muted md:px-atelier-6">
+          Pied de liens
         </p>
       </section>
       <section id="attente" className="scroll-mt-0 border-t border-border bg-surface px-atelier-4 py-atelier-6 md:px-atelier-6">
